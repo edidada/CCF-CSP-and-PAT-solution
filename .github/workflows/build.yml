@@ -1,0 +1,56 @@
+name: build
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: 构建全部题解并运行测试
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 工具链版本
+        run: |
+          cmake --version
+          ninja --version
+          g++ --version
+
+      - name: 配置（CMake + Ninja + Release）
+        run: >
+          cmake -S . -B build -G Ninja
+          -DCMAKE_BUILD_TYPE=Release
+          -DCMAKE_CXX_COMPILER=g++
+
+      - name: 构建全部源文件
+        run: cmake --build build --parallel "$(nproc)"
+
+      - name: 统计产物
+        run: |
+          count=$(find build/bin -maxdepth 1 -type f -executable | wc -l)
+          echo "生成可执行文件数量：${count}"
+          test "${count}" -gt 0
+
+      - name: 运行测试（冒烟）
+        run: ctest --test-dir build --output-on-failure
+
+      - name: 上传构建产物
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: solutions-bin
+          path: |
+            build/bin/
+            build/targets.tsv
+          retention-days: 7
+          if-no-files-found: error

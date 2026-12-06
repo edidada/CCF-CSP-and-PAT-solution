@@ -46,3 +46,6 @@
 *.app
 
 # End of https://www.toptal.com/developers/gitignore/api/c++
+
+# CMake 构建输出
+/build/
