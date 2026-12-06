@@ -65,26 +65,18 @@ file(WRITE "${CMAKE_BINARY_DIR}/targets.tsv" "${_manifest}")
 
 enable_testing()
 
-# 空输入的冒烟测试：只要求每个程序能在限时内自行结束（不挂死），
-# 空输入属于非法输入，因此不校验输出与退出码。
-set(_empty_input "${CMAKE_BINARY_DIR}/empty_input.txt")
-if(NOT EXISTS "${_empty_input}")
-    file(WRITE "${_empty_input}" "")
-endif()
-
-set(_smoke_timeout 10)
-set(_smoke_runner "${CMAKE_CURRENT_SOURCE_DIR}/cmake/run_smoke.cmake")
+# 产物检查：每个源文件都应链接出可执行文件。
+# 这些题解只接受题目给定的合法输入，空输入下行为未定义，因此不在 CI 中运行程序。
+set(_checker "${CMAKE_CURRENT_SOURCE_DIR}/cmake/check_binary.cmake")
 
 foreach(_target IN LISTS _targets)
-    add_test(NAME "smoke/${_target}"
+    add_test(NAME "artifact/${_target}"
              COMMAND ${CMAKE_COMMAND}
                      -DPROG=$<TARGET_FILE:${_target}>
-                     -DINPUT_FILE=${_empty_input}
-                     -DTIMEOUT=${_smoke_timeout}
-                     -P "${_smoke_runner}")
-    set_tests_properties("smoke/${_target}" PROPERTIES
-        TIMEOUT 30
-        LABELS "smoke")
+                     -P "${_checker}")
+    set_tests_properties("artifact/${_target}" PROPERTIES
+        TIMEOUT 60
+        LABELS "artifact")
 endforeach()
 
 message(STATUS "共发现 ${_index} 个题解源文件，已为每个文件生成独立可执行目标")

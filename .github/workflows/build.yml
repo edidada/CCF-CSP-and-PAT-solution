@@ -18,7 +18,7 @@ jobs:
 
     steps:
       - name: 检出代码
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: 工具链版本
         run: |
@@ -58,7 +58,7 @@ jobs:
           echo "生成可执行文件数量：${count}"
           test "${count}" -gt 0
 
-      - name: 运行测试（冒烟）
+      - name: 运行测试（产物检查）
         run: ctest --test-dir build --output-on-failure
 
       - name: 上传构建产物
