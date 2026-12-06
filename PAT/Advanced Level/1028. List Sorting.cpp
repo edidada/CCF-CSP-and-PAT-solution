@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 struct Student {
@@ -22,9 +23,9 @@ int main() {
         [](const Student& s1, const Student& s2) {
             return tie(s1.grade, s1.id) < tie(s2.grade, s2.id);
         }};
-    sort(v.begin(), v.end(), f[ci - 1]);
+    ranges::sort(v, f[ci - 1]);
     for (auto& i : v) {
-        cout << i.id << " " << i.name << " " << i.grade << "\n";
+        println("{} {} {}", i.id, i.name, i.grade);
     }
     return 0;
 }

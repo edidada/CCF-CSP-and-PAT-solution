@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -21,13 +22,12 @@ int main() {
         }
     }
     if (um.empty()) {  //如果所有项系数均为0，只输出一个零即可
-        cout << "0";
+        print("0");
         return 0;
     }
-    cout << fixed << setprecision(1);  //浮点数保留一位小数
-    cout << um.size();
-    for (auto& i : um) {
-        cout << " " << i.first << " " << i.second;
+    print("{}", um.size());
+    for (auto& i : um) {  //浮点数保留一位小数
+        print(" {} {:.1f}", i.first, i.second);
     }
     return 0;
 }

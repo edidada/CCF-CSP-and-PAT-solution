@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 vector<gg> prime;
@@ -22,6 +23,6 @@ int main() {
             ++ans;
         }
     }
-    cout << ans;
+    print("{}", ans);
     return 0;
 }

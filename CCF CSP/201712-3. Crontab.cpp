@@ -1,4 +1,5 @@
-#include<bits/stdc++.h>
+#include <bits/stdc++.h>
+#include <print>
 using namespace std;
 unordered_map<string,int>monthsAndWeeks={//建立英文缩写与数值的映射，注意英文缩写不区分大小写
     {"jan",1},{"feb",2},{"mar",3},{"apr",4},{"may",5},{"jun",6},
@@ -96,6 +97,6 @@ int main(){
     }
     for(auto&i:ans)//输出
         for(auto j:i.second)
-            printf("%lld %s\n",i.first,command[j].c_str());
+            println("{} {}", i.first, command[j]);
     return 0;
 }

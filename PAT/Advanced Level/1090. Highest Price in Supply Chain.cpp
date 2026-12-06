@@ -1,5 +1,6 @@
 //深度优先遍历
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 const gg MAX = 1e5 + 5;
@@ -35,7 +36,7 @@ int main() {
         }
     }
     dfs(root);
-    cout << fixed << setprecision(2) << maxPrice << " " << maxNum;
+    print("{:.2f} {}", maxPrice, maxNum);
     return 0;
 }
 #if 0  //广度优先遍历（第二种解法，保留原文，不参与编译）
@@ -81,7 +82,7 @@ int main() {
         }
     }
     bfs(root);
-    cout << fixed << setprecision(2) << maxPrice << " " << maxNum;
+    print("{:.2f} {}", maxPrice, maxNum);
     return 0;
 }
 #endif

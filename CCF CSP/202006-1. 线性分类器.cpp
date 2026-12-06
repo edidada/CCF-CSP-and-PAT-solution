@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -18,12 +19,12 @@ int main() {
         for (auto& p : points) {
             for (gg i = 1; i < p.size(); ++i) {
                 if ((ai + bi * p[i][0] + ci * p[i][1] > 0) ^ (ai + bi * p[0][0] + ci * p[0][1] > 0)) {
-                    cout << "No\n";
+                    println("No");
                     goto loop;
                 }
             }
         }
-        cout << "Yes\n";
+        println("Yes");
     loop:;
     }
     return 0;

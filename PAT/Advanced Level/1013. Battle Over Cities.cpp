@@ -1,14 +1,15 @@
 // DFS
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 const gg MAX = 1005;
 vector<vector<gg>> graph(MAX);
-vector<bool> visit(MAX);
+vector<bool> visited(MAX);
 void dfs(gg v) {
-    visit[v] = true;
+    visited[v] = true;
     for (gg i : graph[v]) {
-        if (not visit[i]) {
+        if (not visited[i]) {
             dfs(i);
         }
     }
@@ -25,16 +26,16 @@ int main() {
     }
     while (ki--) {
         cin >> ai;
-        fill(visit.begin(), visit.begin() + ni + 1, false);
-        visit[ai] = true;
+        fill(visited.begin(), visited.begin() + ni + 1, false);
+        visited[ai] = true;
         gg num = 0;
         for (gg i = 1; i <= ni; ++i) {
-            if (not visit[i]) {
+            if (not visited[i]) {
                 ++num;
                 dfs(i);
             }
         }
-        cout << num - 1 << "\n";
+        println("{}", num - 1);
     }
     return 0;
 }
@@ -70,7 +71,7 @@ int main() {
                 ++num;
             }
         }
-        cout << num - 1 << "\n";
+        println("{}", num - 1);
     }
     return 0;
 }

@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;  //类型别名
 int main() {
@@ -33,6 +34,6 @@ int main() {
         if (i.second[0] == 4)  //当前坐标可以作为选址
             ++ans[i.second[1]];  //递增其得分下的选址个数
     for (auto i : ans)
-        cout << i << "\n";
+        println("{}", i);
     return 0;
 }

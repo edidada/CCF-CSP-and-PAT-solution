@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 string Plus(const string& a, const string& b) {
@@ -10,7 +11,7 @@ string Plus(const string& a, const string& b) {
         ans.push_back(k % 10 + '0');
         carry = k / 10;
     }
-    reverse(ans.begin(), ans.end());  //要进行翻转
+    ranges::reverse(ans);  //要进行翻转
     return ans;
 }
 int main() {
@@ -20,15 +21,15 @@ int main() {
     cin >> a;
     for (gg i = 0; i < 10; ++i) {
         if (equal(a.begin(), a.end(), a.rbegin())) {  //是回文数
-            cout << a << " is a palindromic number.\n";
+            println("{} is a palindromic number.", a);
             return 0;
         }
         b = a;
-        reverse(b.begin(), b.end());
+        ranges::reverse(b);
         string c = Plus(a, b);
-        cout << a << " + " << b << " = " << c << "\n";
+        println("{} + {} = {}", a, b, c);
         a = c;
     }
-    cout << "Not found in 10 iterations.\n";
+    println("Not found in 10 iterations.");
     return 0;
 }

@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 //默认a为非负整数，b为正整数
@@ -20,6 +21,6 @@ int main() {
     gg b;
     cin >> a >> b;
     auto ans = DivMod(a, b);
-    cout << ans.first << " " << ans.second;
+    print("{} {}", ans.first, ans.second);
     return 0;
 }

@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -19,12 +20,12 @@ int main() {
                 st.push(cur++);
             }
             if (st.empty() or st.top() != i) {
-                cout << "NO\n";
+                println("NO");
                 goto loop;
             }
             st.pop();
         }
-        cout << "YES\n";
+        println("YES");
     loop:;
     }
     return 0;

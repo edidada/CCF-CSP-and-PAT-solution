@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 string compress(const string& s) {  //压缩
@@ -32,6 +33,6 @@ int main() {
     string fi, si;
     getline(cin, fi);
     getline(cin, si);
-    cout << (fi == "C" ? compress(si) : decompress(si));
+    print("{}", (fi == "C" ? compress(si) : decompress(si)));
     return 0;
 }

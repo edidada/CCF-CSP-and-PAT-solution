@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 struct Person {
@@ -25,8 +26,8 @@ int main() {
         ++num;
     }
     if (num == 0)  //有效生日为0，进行特判
-        cout << "0";
+        print("0");
     else
-        cout << num << ' ' << old.name << ' ' << young.name;
+        print("{} {} {}", num, old.name, young.name);
     return 0;
 }

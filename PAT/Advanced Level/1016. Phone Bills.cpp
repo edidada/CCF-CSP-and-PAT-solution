@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 struct Time {
@@ -33,32 +34,29 @@ int main() {
         cin >> s1 >> m >> c >> d >> c >> h >> c >> mi >> s2;
         bills[s1].push_back(Time(m, d, h, mi, s2 == "on-line" ? 0 : 1));
     }
-    cout << setfill('0') << fixed << setprecision(2);  //高位补0，保留两位小数
     for (auto& bill : bills) {
         const string& name = bill.first;
         auto& b = bill.second;
         //按时间顺序排序所有电话记录
-        sort(b.begin(), b.end(),
-             [](const Time& t1, const Time& t2) { return t1.time < t2.time; });
+        ranges::sort(b, [](const Time& t1, const Time& t2) { return t1.time < t2.time; });
         double sum = 0;
         bool out = false;  //标记名字和月份是否已输出过
         for (gg i = 1; i < b.size(); ++i) {
             if (b[i].onoff == 1 and b[i - 1].onoff == 0) {
                 if (not out) {  //输出名字和月份
-                    cout << name << " " << setw(2) << b[i].month << "\n";
+                    println("{} {:02}", name, b[i].month);
                     out = true;
                 }
                 double temp = compute(b[i]) - compute(b[i - 1]);  //计算呼叫费用
                 sum += temp;
-                cout << setw(2) << b[i - 1].day << ":" << setw(2)
-                     << b[i - 1].hour << ":" << setw(2) << b[i - 1].minute
-                     << " " << setw(2) << b[i].day << ":" << setw(2)
-                     << b[i].hour << ":" << setw(2) << b[i].minute << " "
-                     << b[i].time - b[i - 1].time << " $" << temp << "\n";
+                println("{:02}:{:02}:{:02} {:02}:{:02}:{:02} {} ${:.2f}",
+                        b[i - 1].day, b[i - 1].hour, b[i - 1].minute,
+                        b[i].day, b[i].hour, b[i].minute,
+                        b[i].time - b[i - 1].time, temp);
             }
         }
         if (out) {
-            cout << "Total amount: $" << sum << "\n";
+            println("Total amount: ${:.2f}", sum);
         }
     }
     return 0;

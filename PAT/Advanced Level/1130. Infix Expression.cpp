@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 struct BTNode {
@@ -11,17 +12,17 @@ void inOrder(gg root, gg r) {
         return;
     }
     if (tree[root].left == -1 and tree[root].right == -1) {
-        cout << tree[root].val;
+        print("{}", tree[root].val);
         return;
     }
     if (root != r) {  //最外层的表达式是没有括号的
-        cout << "(";
+        print("(");
     }
     inOrder(tree[root].left, r);
-    cout << tree[root].val;
+    print("{}", tree[root].val);
     inOrder(tree[root].right, r);
     if (root != r) {  //最外层的表达式是没有括号的
-        cout << ")";
+        print(")");
     }
 }
 int main() {

@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -24,13 +25,13 @@ int main() {
             if (um.count(i)) {  //有不相容的物品
                 for (auto j : um[i]) {  //遍历不相容的物品
                     if (us.count(j)) {  //不相容的物品在该箱中
-                        cout << "No\n";
+                        println("No");
                         goto loop;
                     }
                 }
             }
         }
-        cout << "Yes\n";
+        println("Yes");
     loop:;
     }
     return 0;

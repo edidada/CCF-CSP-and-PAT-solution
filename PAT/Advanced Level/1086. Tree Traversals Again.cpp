@@ -1,13 +1,14 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 void getPostFromPreIn(vector<gg>& pre, vector<gg>& in, gg r, gg left, gg right) {
     if (left > right)  //序列为空，直接返回
         return;
-    gg i = find(in.begin(), in.end(), pre[r]) - in.begin();
+    gg i = ranges::find(in, pre[r]) - in.begin();
     getPostFromPreIn(pre, in, r + 1, left, i - 1);  //递归遍历左子树
     getPostFromPreIn(pre, in, r + 1 + i - left, i + 1, right);  //递归遍历右子树
-    cout << pre[r] << (r == 0 ? "" : " ");  // r==0时为整棵树的根结点，后面不能有空格
+    print("{}{}", pre[r], (r == 0 ? "" : " "));  // r==0时为整棵树的根结点，后面不能有空格
 }
 int main() {
     ios::sync_with_stdio(false);

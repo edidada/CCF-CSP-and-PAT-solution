@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -20,17 +21,17 @@ int main() {
         cin >> si;
         for (auto& i : rules) {
             if (regex_match(si, result, i.first)) {
-                cout << i.second;
+                print("{}", i.second);
                 for (gg j = 1; j < result.size(); ++j) {
                     regex_match(result.str(j), regex("\\d+")) ?
-                        cout << " " << stoll(result.str(j)) :
-                        cout << " " << result[j];
+                        print(" {}", stoll(result.str(j))):
+                        print(" {}", result[j].str());
                 }
-                cout << "\n";
+                println();
                 goto loop;
             }
         }
-        cout << "404\n";
+        println("404");
     loop:;
     }
     return 0;

@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 unordered_map<gg, gg> um;  //存储结点与其在中根序列中的位置
@@ -27,17 +28,15 @@ int main() {
         cin >> u >> v;
         bool f1 = um.count(u), f2 = um.count(v);
         if (not f1 and not f2) {
-            cout << "ERROR: " << u << " and " << v << " are not found.\n";
+            println("ERROR: {} and {} are not found.", u, v);
         } else if (not f1 or not f2) {
-            cout << "ERROR: " << (not f1 ? u : v) << " is not found.\n";
+            println("ERROR: {} is not found.", (not f1 ? u : v));
         } else {
             gg ans = LCA(pre, 0, 0, ni - 1, u, v);
             if (ans == u or ans == v) {
-                cout << (ans == u ? u : v) << " is an ancestor of "
-                     << (ans == u ? v : u) << ".\n";
+                println("{} is an ancestor of {}.", (ans == u ? u : v), (ans == u ? v : u));
             } else {
-                cout << "LCA of " << u << " and " << v << " is " << ans
-                     << ".\n";
+                println("LCA of {} and {} is {}.", u, v, ans);
             }
         }
     }

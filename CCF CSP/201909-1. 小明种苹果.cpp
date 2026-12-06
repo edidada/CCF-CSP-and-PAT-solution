@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -20,6 +21,6 @@ int main() {
             p = abs(b);
         }
     }
-    cout << t << " " << k << " " << p;
+    print("{} {} {}", t, k, p);
     return 0;
 }

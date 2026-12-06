@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 struct Testee {
@@ -36,13 +37,12 @@ int main() {
         setRank(n, ts.size(), 0);
     }
     setRank(0, ts.size(), 1);
-    sort(ts.begin(), ts.end(), [](const Testee& t1, const Testee& t2) {
+    ranges::sort(ts, [](const Testee& t1, const Testee& t2) {
         return tie(t1.rank[1], t1.id) < tie(t2.rank[1], t2.id);
     });
-    cout << ts.size() << "\n";
+    println("{}", ts.size());
     for (auto& i : ts) {
-        cout << i.id << " " << i.rank[1] << " " << i.num << " " << i.rank[0]
-             << "\n";
+        println("{} {} {} {}", i.id, i.rank[1], i.num, i.rank[0]);
     }
     return 0;
 }

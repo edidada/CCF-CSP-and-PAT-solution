@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -36,8 +37,8 @@ int main() {
         }
     }
     num == 0 ?
-        cout << "Not Exist" :
-        num > 1 ? cout << "Not Unique" :
-                  cout << '(' << ans[0] << ", " << ans[1] << "): " << ans[2];
+        print("Not Exist"):
+        num > 1 ? print("Not Unique"):
+                  print("({}, {}): {}", ans[0], ans[1], ans[2]);
     return 0;
 }

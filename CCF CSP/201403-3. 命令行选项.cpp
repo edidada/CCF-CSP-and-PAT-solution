@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -31,14 +32,14 @@ int main() {
                 break;
             }
         }
-        cout << "Case " << ii << ":";
+        print("Case {}:", ii);
         for (auto& i : ans) {
-            cout << " -" << i.first;
+            print(" -{}", i.first);
             if (not i.second.empty()) {
-                cout << " " << i.second;
+                print(" {}", i.second);
             }
         }
-        cout << "\n";
+        println();
     }
     return 0;
 }

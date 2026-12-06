@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -17,9 +18,9 @@ int main() {
         if (um.size() == 3 and um['P'] == 1 and um['T'] == 1 and
             um.count('A') > 0 and p < t - 1 and
             p * (t - p - 1) == si.size() - t - 1) {
-            cout << "YES\n";
+            println("YES");
         } else {
-            cout << "NO\n";
+            println("NO");
         }
     }
     return 0;

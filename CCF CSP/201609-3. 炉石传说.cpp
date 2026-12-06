@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -29,16 +30,15 @@ int main() {
             cur ^= 1;
         }
     }
-    cout << (player[0][0][0] > 0 and player[1][0][0] > 0 ?
+    println("{}", (player[0][0][0] > 0 and player[1][0][0] > 0 ?
                  0 :
-                 player[0][0][0] > 0 ? 1 : -1)
-         << "\n";
+                 player[0][0][0] > 0 ? 1 : -1));
     for (auto& i : player) {
-        cout << i[0][0] << "\n" << i.size() - 1;
+        print("{}\n{}", i[0][0], i.size() - 1);
         for (gg j = 1; j < i.size(); ++j) {
-            cout << " " << i[j][0];
+            print(" {}", i[j][0]);
         }
-        cout << "\n";
+        println();
     }
     return 0;
 }

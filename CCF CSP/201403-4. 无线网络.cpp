@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 using coord = array<gg, 2>;  //用维度为2的一维数组存储坐标
@@ -29,6 +30,6 @@ int main() {
             }
         }
     }
-    cout << *min_element(ans.begin(), ans.end()) - 1;
+    print("{}", *ranges::min_element(ans) - 1);
     return 0;
 }

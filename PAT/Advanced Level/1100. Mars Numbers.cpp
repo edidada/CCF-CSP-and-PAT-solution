@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -24,19 +25,19 @@ int main() {
         if (isdigit(digit[0])) {  //如果是数字
             gg k = stoi(digit);
             if (k / 13 != 0)  //高位不为0，输出高位
-                cout << high[k / 13];
+                print("{}", high[k / 13]);
             if (k / 13 != 0 and k % 13 != 0)  //高位低位均不为0，输出空格
-                cout << ' ';
+                print(" ");
             //高位为0或者高位不为0但低位为0时，输出低位
             if (k / 13 == 0 or k % 13 != 0)
-                cout << low[k % 13];
-            cout << '\n';  //换行
+                print("{}", low[k % 13]);
+            println();  //换行
         } else {  //是火星文
             gg k = 0;
             stringstream stream(digit);
             while (stream >> digit)  //按空格键分割字符串
                 k += temp[digit];
-            cout << k << '\n';
+            println("{}", k);
         }
     }
     return 0;

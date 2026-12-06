@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 vector<gg> tree(1005), in(1005);
@@ -22,7 +23,7 @@ int main() {
     gg p = 0;  //标记当前要处理的数字在中根序列中的下标
     inOrder(1, p);
     for (gg i = 1; i <= ni; ++i) {
-        cout << (i == 1 ? "" : " ") << tree[i];
+        print("{}{}", (i == 1 ? "" : " "), tree[i]);
     }
     return 0;
 }

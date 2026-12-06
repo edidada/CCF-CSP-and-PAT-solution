@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 struct Window {
@@ -20,14 +21,14 @@ int main() {
     while (mi--) {
         cin >> x >> y;
         auto i =  //查找第一个包含点击点的窗口
-            find_if(windows.begin(), windows.end(), [x, y](const Window& w) {
+            ranges::find_if(windows, [x, y](const Window& w) {
                 return w.x1 <= x and w.x2 >= x and w.y1 <= y and w.y2 >= y;
             });
         if (i == windows.end()) {  //没有这样的窗口
-            cout << "IGNORED\n";
+            println("IGNORED");
             continue;
         }
-        cout << i->num << "\n";
+        println("{}", i->num);
         windows.push_front(*i);  //插入到链表头部
         windows.erase(i);
     }

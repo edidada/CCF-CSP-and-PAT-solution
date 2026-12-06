@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -8,8 +9,7 @@ int main() {
     cin >> ti;
     for (gg i = 1; i <= ti; ++i) {
         cin >> ai >> bi >> ci;
-        cout << "Case #" << i << ": " << (ai + bi > ci ? "true" : "false")
-             << "\n";
+        println("Case #{}: {}", i, (ai + bi > ci ? "true" : "false"));
     }
     return 0;
 }

@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -13,7 +14,7 @@ int main() {
     for (gg i = 0; i < ni; ++i)
         cin >> cakes[i][1];
     //按单价从大到小排序
-    sort(cakes.begin(), cakes.end(), [](const ad2& c1, const ad2& c2) {
+    ranges::sort(cakes, [](const ad2& c1, const ad2& c2) {
         return c1[1] * 1.0 / c1[0] > c2[1] * 1.0 / c2[0];
     });
     double ans = 0.0;  //存储最终收益
@@ -26,6 +27,6 @@ int main() {
             di = 0;
         }
     }
-    cout << fixed << setprecision(2) << ans;
+    print("{:.2f}", ans);
     return 0;
 }

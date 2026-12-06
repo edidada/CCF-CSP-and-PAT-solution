@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 unordered_map<char, gg> um;  //存储字符和对应的基数
@@ -33,11 +34,10 @@ int main() {
     }
     gg n = rToDec(s1, radix);
     //找到s2中对应基数最大的字符，从而确定查找下限
-    auto m = max_element(s2.begin(), s2.end(),
-                         [](char c1, char c2) { return um[c1] < um[c2]; });
+    auto m = ranges::max_element(s2, [](char c1, char c2) { return um[c1] < um[c2]; });
     gg left = um[*m] + 1;  //查找下限
     auto ans = binarySearchF(left, n + 1, n);
     //查找失败或查找到的第一个>=n的数不等于n，要输出Impossible
-    ans == -1 or rToDec(s2, ans) != n ? cout << "Impossible" : cout << ans;
+    ans == -1 or rToDec(s2, ans) != n ? print("Impossible"): print("{}", ans);
     return 0;
 }

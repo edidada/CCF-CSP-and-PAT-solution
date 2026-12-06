@@ -1,16 +1,17 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 const gg MAX = 1005;
 gg ni, mi;
 vector<vector<gg>> graph(MAX);
 vector<vector<bool>> know(MAX, vector<bool>(MAX));
-vector<bool> visit(MAX);
+vector<bool> visited(MAX);
 void dfs(gg v, gg s) {
-    visit[v] = true;
+    visited[v] = true;
     know[s][v] = know[v][s] = true;
     for (gg i : graph[v]) {
-        if (not visit[i]) {
+        if (not visited[i]) {
             dfs(i, s);
         }
     }
@@ -25,7 +26,7 @@ int main() {
         graph[ai].push_back(bi);
     }
     for (gg i = 1; i <= ni; ++i) {
-        fill(visit.begin() + 1, visit.begin() + ni + 1, false);
+        fill(visited.begin() + 1, visited.begin() + ni + 1, false);
         dfs(i, i);
     }
     gg ans = 0;
@@ -34,6 +35,6 @@ int main() {
             ans++;
         }
     }
-    cout << ans;
+    print("{}", ans);
     return 0;
 }

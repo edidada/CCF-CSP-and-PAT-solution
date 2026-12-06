@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 const gg MAX = 1e4 + 5;
@@ -26,11 +27,11 @@ int main() {
             ++treeNum;
         }
     }
-    cout << treeNum << " " << birdNum << "\n";
+    println("{} {}", treeNum, birdNum);
     cin >> ki;
     while (ki--) {
         cin >> ai >> bi;
-        cout << (findRoot(ai) == findRoot(bi) ? "Yes" : "No") << "\n";
+        println("{}", (findRoot(ai) == findRoot(bi) ? "Yes" : "No"));
     }
     return 0;
 }

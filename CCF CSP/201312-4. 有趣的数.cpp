@@ -1,5 +1,6 @@
 #include <iostream>
 #include <cstring>
+#include <print>
 #define LL long long
 using namespace std;    
 
@@ -41,6 +42,6 @@ int main() {
         dp[i][5] = (dp[i-1][2] + dp[i-1][3] + dp[i-1][5] * 2) % MOD; // 只含 2 3 0
         dp[i][6] = (dp[i-1][4] + dp[i-1][5] + dp[i-1][6] * 2) % MOD; // 4个数字都包含
     }
-    cout << dp[n][6] << endl;
+    println("{}", dp[n][6]);
     return 0;
 }

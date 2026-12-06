@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -23,11 +24,11 @@ int main() {
                 }
             }
             if (lier == 2 and wolflier == 1) {  //找到了一组解
-                cout << i << " " << j;
+                print("{} {}", i, j);
                 return 0;
             }
         }
     }
-    cout << "No Solution";
+    print("No Solution");
     return 0;
 }

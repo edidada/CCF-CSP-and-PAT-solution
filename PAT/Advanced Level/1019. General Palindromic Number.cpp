@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 vector<gg> decToR(gg n, gg R) {
@@ -7,7 +8,7 @@ vector<gg> decToR(gg n, gg R) {
         ans.push_back(n % R);
         n /= R;
     } while (n != 0);
-    reverse(ans.begin(), ans.end());
+    ranges::reverse(ans);
     return ans;
 }
 int main() {
@@ -16,9 +17,9 @@ int main() {
     gg ni, bi;
     cin >> ni >> bi;
     auto v = decToR(ni, bi);
-    cout << (equal(v.begin(), v.end(), v.rbegin()) ? "Yes" : "No") << "\n";
+    println("{}", (equal(v.begin(), v.end(), v.rbegin()) ? "Yes" : "No"));
     for (int i = 0; i < v.size(); ++i) {
-        cout << (i == 0 ? "" : " ") << v[i];
+        print("{}{}", (i == 0 ? "" : " "), v[i]);
     }
     return 0;
 }

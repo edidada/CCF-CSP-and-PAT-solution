@@ -1,11 +1,11 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 //返回n位有效数字和指数
 pair<string, gg> f(const string& s, gg n) {
     string ans;
-    gg i = find_if(s.begin(), s.end(),
-                   [](char c) { return isdigit(c) and c != '0'; }) -
+    gg i = ranges::find_if(s, [](char c) { return isdigit(c) and c != '0'; }) -
            s.begin();  //查找第一位非0数字的位置
     if (i == s.size()) {  //输入的数字都是0，说明这个数字的值就是0
         return {string(n, '0'), 0};
@@ -31,10 +31,9 @@ int main() {
     cin >> ni >> s1 >> s2;
     auto ans1 = f(s1, ni), ans2 = f(s2, ni);
     if (ans1 == ans2) {
-        cout << "YES 0." << ans1.first << "*10^" << ans1.second << "\n";
+        println("YES 0.{}*10^{}", ans1.first, ans1.second);
     } else {
-        cout << "NO 0." << ans1.first << "*10^" << ans1.second << " 0."
-             << ans2.first << "*10^" << ans2.second << "\n";
+        println("NO 0.{}*10^{} 0.{}*10^{}", ans1.first, ans1.second, ans2.first, ans2.second);
     }
     return 0;
 }

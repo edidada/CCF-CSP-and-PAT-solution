@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 const gg MAX = 1005;
@@ -38,7 +39,7 @@ int main() {
         }
     }
     for (gg i = 0; i < ans.size(); ++i) {
-        cout << ans[i] << (i == ans.size() - 1 ? "\n" : " ");
+        print("{}{}", ans[i], (i == ans.size() - 1 ? "\n" : " "));
     }
     return 0;
 }

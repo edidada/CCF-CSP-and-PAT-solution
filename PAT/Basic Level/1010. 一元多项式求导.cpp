@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -10,11 +11,11 @@ int main() {
         ci *= ei;
         --ei;
         if (ci != 0) {
-            cout << (space ? " " : "") << ci << " " << ei;
+            print("{}{} {}", (space ? " " : ""), ci, ei);
             space = true;
         }
     }
     if (not space)
-        cout << "0 0";
+        print("0 0");
     return 0;
 }

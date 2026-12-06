@@ -1,23 +1,22 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(0);
-    cout << setfill('0');
     gg ni;
     cin >> ni;
     do {
         string s = to_string(ni);
         while (s.size() < 4)
             s.push_back('0');
-        sort(s.begin(), s.end());
+        ranges::sort(s);
         gg a = stoll(s);
-        sort(s.begin(), s.end(), greater<char>());
+        ranges::sort(s, greater<char>());
         gg b = stoll(s);
         ni = b - a;
-        cout << setw(4) << b << " - " << setw(4) << a << " = " << setw(4) << ni
-             << '\n';
+        println("{:04} - {:04} = {:04}", b, a, ni);
     } while (ni != 0 and ni != 6174);
     return 0;
 }

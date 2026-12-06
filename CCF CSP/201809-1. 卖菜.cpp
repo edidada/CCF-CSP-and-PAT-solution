@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -10,10 +11,10 @@ int main() {
     for (gg& i : v) {
         cin >> i;
     }
-    cout << (v[0] + v[1]) / 2;
+    print("{}", (v[0] + v[1]) / 2);
     for (gg i = 1; i < ni - 1; ++i) {
-        cout << " " << (v[i - 1] + v[i] + v[i + 1]) / 3;
+        print(" {}", (v[i - 1] + v[i] + v[i + 1]) / 3);
     }
-    cout << " " << (v[ni - 1] + v[ni - 2]) / 2;
+    print(" {}", (v[ni - 1] + v[ni - 2]) / 2);
     return 0;
 }

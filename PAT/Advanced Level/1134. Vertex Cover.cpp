@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -20,11 +21,11 @@ int main() {
         }
         for (auto& e : edges) {
             if (not us.count(e[0]) and not us.count(e[1])) {
-                cout << "No\n";
+                println("No");
                 goto loop;
             }
         }
-        cout << "Yes\n";
+        println("Yes");
     loop:;
     }
     return 0;

@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -30,7 +31,7 @@ int main() {
             t = (c == '+') ? t + num.front() : t - num.front();
             num.pop();
         }
-        cout << (t == 24 ? "Yes" : "No") << "\n";
+        println("{}", (t == 24 ? "Yes" : "No"));
     }
     return 0;
 }

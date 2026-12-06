@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -18,20 +19,20 @@ int main() {
         while (ki--) {
             cin >> ai;
             //判断物品ai是否应该被收缴
-            if (any_of(v.begin(), v.end(), [ai](int a) { return a == ai; })) {
+            if (ranges::any_of(v, [ai](int a) { return a == ai; })) {
                 if (not output) {
-                    cout << name << ':';
+                    print("{}:", name);
                     output = true;
                     ++ans[0];
                 }
                 //注意不足4位数字要在高位补0
-                cout << ' ' << setfill('0') << setw(4) << ai;
+                print(" {:04}", ai);
                 ++ans[1];
             }
         }
         if (output)
-            cout << '\n';
+            println();
     }
-    cout << ans[0] << ' ' << ans[1];
+    print("{} {}", ans[0], ans[1]);
     return 0;
 }

@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -24,13 +25,13 @@ int main() {
     r = "\\{\\{ (.*?) \\}\\}";
     for (auto& i : input) {
         for (sregex_iterator it(i.begin(), i.end(), r), e; it != e; ++it) {
-            cout << it->prefix() << um[it->str(1)];
+            print("{}{}", it->prefix().str(), um[it->str(1)]);
             if (next(it) == e) {  //到达最后一个匹配位置
-                cout << it->suffix() << "\n";
+                println("{}", it->suffix().str());
                 goto loop;
             }
         }
-        cout << i << "\n";
+        println("{}", i);
     loop:;
     }
     return 0;

@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -31,7 +32,7 @@ int main() {
                 ans = false;
             }
         }
-        cout << (ans ? "YES" : "NO") << "\n";
+        println("{}", (ans ? "YES" : "NO"));
     }
     return 0;
 }

@@ -49,3 +49,4 @@
 
 # CMake 构建输出
 /build/
+/build*/

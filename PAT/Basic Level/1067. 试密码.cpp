@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -10,12 +11,12 @@ int main() {
     cin.get();  //吸收换行符
     while (getline(cin, in) and in != "#") {
         if (in == ci) {  //密码正确
-            cout << "Welcome in\n";
+            println("Welcome in");
             break;
         }
-        cout << "Wrong password: " << in << '\n';
+        println("Wrong password: {}", in);
         if (--ni == 0) {  //输入次数达到上限
-            cout << "Account locked\n";
+            println("Account locked");
             break;
         }
     }

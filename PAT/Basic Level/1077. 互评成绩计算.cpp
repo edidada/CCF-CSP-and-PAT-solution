@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -19,9 +20,9 @@ int main() {
         //找到最高和最低的成绩
         auto m = minmax_element(g2.begin(), g2.end());
         //统计去除最高和最低的成绩后的分数总和
-        gg g2a = accumulate(g2.begin(), g2.end(), 0) - *m.first - *m.second;
+        gg g2a = ranges::fold_left(g2, 0, plus<>()) - *m.first - *m.second;
         //计算最终成绩
-        cout << round((g1 + g2a * 1.0 / (g2.size() - 2)) / 2.0) << '\n';
+        println("{}", round((g1 + g2a * 1.0 / (g2.size() - 2)) / 2.0));
     }
     return 0;
 }

@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;  //类型别名
 int main() {
@@ -18,11 +19,11 @@ int main() {
             us.insert(ai);
         }
     }
-    sort(v.begin(), v.end(), greater<gg>());  //从大到小排序
+    ranges::sort(v, greater<gg>());  //从大到小排序
     bool first = true;  //标志是否是第一个输出的数字，控制输出空格
     for (auto i : v) {
         if (not us.count(i)) {  // i是关键数
-            cout << (first ? "" : " ") << i;
+            print("{}{}", (first ? "" : " "), i);
             first = false;
         }
     }

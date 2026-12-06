@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 string Plus(const string& a, const string& b) {
@@ -10,7 +11,7 @@ string Plus(const string& a, const string& b) {
         ans.push_back(k % 10 + '0');
         carry = k / 10;
     }
-    reverse(ans.begin(), ans.end());  //要进行翻转
+    ranges::reverse(ans);  //要进行翻转
     return ans;
 }
 int main() {
@@ -20,10 +21,10 @@ int main() {
     cin >> a;
     string b = Plus(a, a);
     if (a.size() == b.size() and is_permutation(a.begin(), a.end(), b.begin())) {
-        cout << "Yes\n";
+        println("Yes");
     } else {
-        cout << "No\n";
+        println("No");
     }
-    cout << b;
+    print("{}", b);
     return 0;
 }

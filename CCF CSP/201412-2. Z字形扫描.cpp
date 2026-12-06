@@ -1,5 +1,6 @@
 //模拟
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -20,7 +21,7 @@ int main() {
         return x < 0 or x >= ni or y < 0 or y >= ni;
     };
     for (gg i = 0; i < ni * ni; ++i) {  //遍历n*n个数字
-        cout << ai[x][y] << " ";  //输出当前数字
+        print("{} ", ai[x][y]);  //输出当前数字
         //在当前方向上已无法移动
         if (outOfBorder(x + d1[index][0], y + d1[index][1])) {
             auto d = d2[index];  //确定向右还是向下移动一格
@@ -59,11 +60,11 @@ int main() {
         }
         if (i % 2 == 0) {
             for (gg j : v) {
-                cout << j << " ";
+                print("{} ", j);
             }
         } else {
             for (auto j = v.rbegin(); j != v.rend(); ++j) {
-                cout << *j << " ";
+                print("{} ", *j);
             }
         }
     }

@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 using Record = pair<gg, string>;
@@ -21,7 +22,7 @@ int main() {
     for (auto& record : allRecords) {
         id = record.first;
         auto& r = record.second;
-        sort(r.begin(), r.end());
+        ranges::sort(r);
         gg t = 0;
         for (gg i = 1; i < r.size(); ++i) {
             if (r[i].second == "out" and r[i - 1].second == "in") {
@@ -38,7 +39,7 @@ int main() {
             ids.insert(id);
         }
     }
-    sort(validRecords.begin(), validRecords.end());
+    ranges::sort(validRecords);
     gg ans = 0, i = 0;
     while (ki--) {
         cin >> h >> c >> m >> c >> s;
@@ -47,12 +48,11 @@ int main() {
             validRecords[i].second == "in" ? ++ans : --ans;
             ++i;
         }
-        cout << ans << "\n";
+        println("{}", ans);
     }
     for (auto id : ids) {
-        cout << id << " ";
+        print("{} ", id);
     }
-    cout << setfill('0') << setw(2) << maxTime / 3600 << ":" << setw(2)
-         << maxTime % 3600 / 60 << ":" << setw(2) << maxTime % 60;
+    print("{:02}:{:02}:{:02}", maxTime / 3600, maxTime % 3600 / 60, maxTime % 60);
     return 0;
 }

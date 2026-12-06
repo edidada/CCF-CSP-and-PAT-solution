@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 int main() {
     ios::sync_with_stdio(false);
@@ -12,8 +13,7 @@ int main() {
     for (int i = 1; i < 9; ++i)  //计算各结点处税后工资
         t[i] = t[i - 1] + (s[i] - s[i - 1]) * (1 - rate[i]);
     //查找输入的ti对应的S所在区间
-    auto i = find_if(t.begin(), t.end(), [ti](double a) { return a >= ti; }) -
-             t.begin();
-    cout << round((ti - t[i - 1]) / (1 - rate[i]) + s[i - 1]);
+    auto i = ranges::find_if(t, [ti](double a) { return a >= ti; }) - t.begin();
+    print("{:g}", round((ti - t[i - 1]) / (1 - rate[i]) + s[i - 1]));
     return 0;
 }

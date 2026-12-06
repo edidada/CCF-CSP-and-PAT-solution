@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 pair<string, gg> split(const string& s) {
@@ -50,11 +51,11 @@ int main() {
         auto p = split(s2);
         if (not users.count(s1) or not users[s1].count(p.first) or
             p.second > users[s1][p.first]) {
-            cout << "false\n";
+            println("false");
         } else if (users[s1][p.first] != -1 and p.second == -1) {
-            cout << users[s1][p.first] << "\n";
+            println("{}", users[s1][p.first]);
         } else {
-            cout << "true\n";
+            println("true");
         }
     }
     return 0;

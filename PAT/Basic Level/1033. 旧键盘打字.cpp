@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 int main() {
     ios::sync_with_stdio(false);
@@ -12,7 +13,7 @@ int main() {
     for (char c : s2) {
         if (h[tolower(c)] or (isupper(c) and h['+']))
             continue;
-        cout << c;
+        print("{}", c);
     }
     return 0;
 }

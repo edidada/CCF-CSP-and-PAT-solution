@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 const gg MAX = 1e3 + 5;
@@ -30,9 +31,9 @@ int main() {
     }
     sort(num.begin(), num.begin() + ni + 2, greater<gg>());
     gg n = find(num.begin(), num.begin() + ni + 2, 0) - num.begin();
-    cout << n << "\n";
+    println("{}", n);
     for (gg i = 0; i < n; ++i) {
-        cout << (i == 0 ? "" : " ") << num[i];
+        print("{}{}", (i == 0 ? "" : " "), num[i]);
     }
     return 0;
 }

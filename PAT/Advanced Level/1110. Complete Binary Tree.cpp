@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 struct BTNode {
@@ -15,7 +16,7 @@ void isCompleteTree(gg root) {
         last = q.front();
         q.pop();
         if (i != last[1]) {  //不是完全二叉树
-            cout << "NO " << root;
+            print("NO {}", root);
             return;
         }
         if (tree[last[0]].left != -1)
@@ -23,7 +24,7 @@ void isCompleteTree(gg root) {
         if (tree[last[0]].right != -1)
             q.push({tree[last[0]].right, last[1] * 2 + 1});
     }
-    cout << "YES " << last[0];  //是完全二叉树，输出YES和最后一个结点下标
+    print("YES {}", last[0]);  //是完全二叉树，输出YES和最后一个结点下标
 }
 int main() {
     ios::sync_with_stdio(false);

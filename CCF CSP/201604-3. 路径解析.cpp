@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 //按字符/分割字符串
@@ -39,7 +40,7 @@ int main() {
         for (string& i : ans) {  //将各目录或文件用/连接起来
             out += "/" + i;
         }
-        cout << (out.empty() ? "/" : out) << "\n";
+        println("{}", (out.empty() ? "/" : out));
     }
     return 0;
 }

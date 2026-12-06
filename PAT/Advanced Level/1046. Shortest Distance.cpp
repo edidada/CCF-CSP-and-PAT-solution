@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -16,7 +17,7 @@ int main() {
         gg ai, bi;
         cin >> ai >> bi;
         gg t = v[max(ai, bi) - 1] - v[min(ai, bi) - 1];
-        cout << min(t, v.back() - t) << "\n";
+        println("{}", min(t, v.back() - t));
     }
     return 0;
 }

@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -12,18 +13,16 @@ int main() {
         cin >> i[1] >> i[0];
     }
     v.push_back({di, 0});
-    sort(v.begin(), v.end());
+    ranges::sort(v);
     if (abs(v[0][0]) > 1e-6) {  //第一个加油站距离不是0
-        cout << "The maximum travel distance = 0.00";
+        print("The maximum travel distance = 0.00");
         return 0;
     }
     gg cur = 0;
     double ans = 0, curd = 0;  // curd表示当前油箱油量
-    cout << fixed << setprecision(2);
     while (cur < ni) {
         gg t = ni + 1;
-        for (gg i = cur + 1; i <= ni and ci * davg + v[cur][0] >= v[i][0];
-             ++i) {
+        for (gg i = cur + 1; i <= ni and ci * davg + v[cur][0] >= v[i][0]; ++i) {
             if (v[i][1] < v[cur][1]) {  //找到了比cur加油站油价低的加油站
                 t = i;
                 break;
@@ -32,7 +31,7 @@ int main() {
             }
         }
         if (t == ni + 1) {  //在cur加油站加满油到达不了任何加油站
-            cout << "The maximum travel distance = " << v[cur][0] + ci * davg;
+            print("The maximum travel distance = {:.2f}", v[cur][0] + ci * davg);
             return 0;
         }
         if (v[cur][1] > v[t][1]) {  //加油站t油价比加油站cur便宜
@@ -49,6 +48,6 @@ int main() {
         }
         cur = t;
     }
-    cout << ans;
+    print("{:.2f}", ans);
     return 0;
 }

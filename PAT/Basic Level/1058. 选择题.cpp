@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 struct Problem {
@@ -36,20 +37,19 @@ int main() {
                 ++problems[j].num;
             }
         }
-        cout << score << '\n';  //输出学生分数
+        println("{}", score);  //输出学生分数
     }
     gg Max =
-        max_element(problems.begin(), problems.end(),
-                    [](Problem& p1, Problem& p2) { return p1.num < p2.num; })
+        ranges::max_element(problems, [](Problem& p1, Problem& p2) { return p1.num < p2.num; })
             ->num;  //获取最大的题目错误次数
     if (Max == 0) {  //没有错误的题目
-        cout << "Too simple";
+        print("Too simple");
     } else {
-        cout << Max;
+        print("{}", Max);
         //按编号递增顺序输出所有错误次数最多的题目
         for (auto i = 0; i < problems.size(); ++i) {
             if (problems[i].num == Max) {
-                cout << ' ' << i + 1;
+                print(" {}", i + 1);
             }
         }
     }

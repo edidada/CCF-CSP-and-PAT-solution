@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -15,7 +16,7 @@ int main() {
     while (not um.empty()) {
         for (char c : out) {
             if (um.count(c)) {  // um关键字中有该字符
-                cout << c;
+                print("{}", c);
                 //每输出一个字符就在um中将该字符个数减1
                 //如果字符个数为0，就将该元素从um中删除
                 if (--um[c] == 0) {

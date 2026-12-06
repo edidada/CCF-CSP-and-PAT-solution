@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 struct Problem {
@@ -9,7 +10,6 @@ struct Problem {
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(0);
-    cout << fixed << setprecision(1);  //保留一位小数
     vector<Problem> problems;
     gg ni, mi, ai, bi, ci;
     cin >> ni >> mi;
@@ -45,22 +45,20 @@ int main() {
                     ++num[{j + 1, ci}];
             }
         }
-        cout << score << '\n';  //输出学生分数
+        println("{:.1f}", score);  //输出学生分数，保留一位小数
     }
     using ppgc = pair<pair<gg, char>, gg>;
     if (num.empty()) {  //没有错误的选项
-        cout << "Too simple";
+        print("Too simple");
     } else {
         //获取最大的选项错误次数
-        gg Max = max_element(num.begin(), num.end(),
-                             [](const ppgc& p1, const ppgc& p2) {
+        gg Max = ranges::max_element(num, [](const ppgc& p1, const ppgc& p2) {
                                  return p1.second < p2.second;
                              })
                      ->second;
         for (const auto& p : num) {
             if (p.second == Max) {
-                cout << Max << ' ' << p.first.first << '-' << p.first.second
-                     << '\n';
+                println("{} {}-{}", Max, p.first.first, p.first.second);
             }
         }
     }

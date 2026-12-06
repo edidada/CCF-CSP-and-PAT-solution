@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 struct Student {  //学生类，成绩均初始化为-1
@@ -36,12 +37,11 @@ int main() {
         }
     }
     //按总评成绩从高到低、学号从小到大的顺序排序
-    sort(v.begin(), v.end(), [](const Student& s1, const Student& s2) {
+    ranges::sort(v, [](const Student& s1, const Student& s2) {
         return tie(s2.total, s1.id) < tie(s1.total, s2.id);
     });
     for (auto& s : v) {  //输出
-        cout << s.id << ' ' << s.p << ' ' << s.m << ' ' << s.f << ' ' << s.total
-             << '\n';
+        println("{} {} {} {} {}", s.id, s.p, s.m, s.f, s.total);
     }
     return 0;
 }

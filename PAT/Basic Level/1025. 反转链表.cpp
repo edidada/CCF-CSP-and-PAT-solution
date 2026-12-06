@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -18,13 +19,11 @@ int main() {
         start = input[start][1];
     }
     for (gg i = ki; i <= lst.size(); i += ki) {
-        reverse(lst.begin() + i - ki, lst.begin() + i);
+        ranges::reverse(span(lst).subspan(i - ki, ki));
     }
-    cout << setfill('0');
     for (gg i = 0; i < lst.size() - 1; ++i) {
-        cout << setw(5) << lst[i] << " " << input[lst[i]][0] << " " << setw(5)
-             << lst[i + 1] << "\n";
+        println("{:05} {} {:05}", lst[i], input[lst[i]][0], lst[i + 1]);
     }
-    cout << setw(5) << lst.back() << " " << input[lst.back()][0] << " -1\n";
+    println("{:05} {} -1", lst.back(), input[lst.back()][0]);
     return 0;
 }

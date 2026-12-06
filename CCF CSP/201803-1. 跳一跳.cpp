@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -14,6 +15,6 @@ int main() {
             ans += 2 * (++num);  //递增连跳方块中心次数，得分为该次数乘2
         }
     }
-    cout << ans;
+    print("{}", ans);
     return 0;
 }

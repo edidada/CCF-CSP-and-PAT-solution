@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -56,9 +57,9 @@ int main() {
     }
     for (auto& i : ai) {
         for (auto j : i) {
-            cout << max(j, 0ll) << " ";  //负数要输出为0
+            print("{} ", max(j, 0ll));  //负数要输出为0
         }
-        cout << "\n";
+        println();
     }
     return 0;
 }

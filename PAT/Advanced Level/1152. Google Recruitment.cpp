@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 bool isPrime(gg n) {
@@ -18,10 +19,10 @@ int main() {
     for (int i = 0; i < s.size() - ki + 1; ++i) {
         string n = s.substr(i, ki);
         if (isPrime(stoll(n))) {
-            cout << n;
+            print("{}", n);
             return 0;
         }
     }
-    cout << "404";
+    print("404");
     return 0;
 }

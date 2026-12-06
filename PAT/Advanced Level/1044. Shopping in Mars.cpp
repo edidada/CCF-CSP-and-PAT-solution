@@ -1,5 +1,6 @@
 //二分查找
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -15,7 +16,7 @@ int main() {
     gg sum = INT_MAX;
     vector<array<gg, 2>> ans;
     for (gg i = 0; i < v.size(); ++i) {
-        gg j = lower_bound(v.begin(), v.end(), v[i] + mi) - v.begin();
+        gg j = ranges::lower_bound(v, v[i] + mi) - v.begin();
         if (j == v.size()) {  //查找不到总和大于等于M的连续数字
             continue;
         }
@@ -28,7 +29,7 @@ int main() {
         }
     }
     for (auto& i : ans) {
-        cout << i[0] << "-" << i[1] << "\n";
+        println("{}-{}", i[0], i[1]);
     }
     return 0;
 }
@@ -61,7 +62,7 @@ int main() {
         }
     }
     for (auto& i : ans) {
-        cout << i[0] << "-" << i[1] << "\n";
+        println("{}-{}", i[0], i[1]);
     }
     return 0;
 }

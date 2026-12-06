@@ -1,13 +1,14 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 const gg MAX = 505;
 vector<vector<gg>> graph(505);
-vector<bool> visit(505);
+vector<bool> visited(505);
 void dfs(gg v) {
-    visit[v] = true;
+    visited[v] = true;
     for (gg i : graph[v]) {
-        if (not visit[i]) {
+        if (not visited[i]) {
             dfs(i);
         }
     }
@@ -24,14 +25,14 @@ int main() {
         graph[bi].push_back(ai);
     }
     dfs(1);
-    gg vis = count(visit.begin() + 1, visit.begin() + ni + 1, false),
+    gg vis = count(visited.begin() + 1, visited.begin() + ni + 1, false),
        num = count_if(graph.begin() + 1, graph.begin() + ni + 1,
                       [](vector<gg>&a) { return a.size() % 2 == 1; });
     for (gg i = 1; i <= ni; ++i) {
-        cout << graph[i].size() << (i == ni ? "\n" : " ");
+        print("{}{}", graph[i].size(), (i == ni ? "\n" : " "));
     }
-    cout << (vis != 0 or (num != 0 and num != 2) ?
+    print("{}", (vis != 0 or (num != 0 and num != 2) ?
                  "Non-Eulerian" :
-                 num == 0 ? "Eulerian" : "Semi-Eulerian");
+                 num == 0 ? "Eulerian" : "Semi-Eulerian"));
     return 0;
 }

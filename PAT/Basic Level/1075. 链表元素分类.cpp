@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -20,12 +21,9 @@ int main() {
     }
     lst[0].insert(lst[0].end(), lst[1].begin(), lst[1].end());
     lst[0].insert(lst[0].end(), lst[2].begin(), lst[2].end());
-    cout << setfill('0');
     for (gg i = 0; i < lst[0].size() - 1; ++i) {
-        cout << setw(5) << lst[0][i] << " " << input[lst[0][i]][0] << " "
-             << setw(5) << lst[0][i + 1] << "\n";
+        println("{:05} {} {:05}", lst[0][i], input[lst[0][i]][0], lst[0][i + 1]);
     }
-    cout << setw(5) << lst[0].back() << " " << input[lst[0].back()][0]
-         << " -1\n";
+    println("{:05} {} -1", lst[0].back(), input[lst[0].back()][0]);  //地址高位补0
     return 0;
 }

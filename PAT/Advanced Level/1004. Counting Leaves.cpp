@@ -1,5 +1,6 @@
 //使用DFS
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 vector<vector<gg>> tree(105);
@@ -30,7 +31,7 @@ int main() {
     }
     preOrder(1, 0);
     for (int i = 0; i < ans.size(); ++i) {
-        cout << (i == 0 ? "" : " ") << ans[i];
+        print("{}{}", (i == 0 ? "" : " "), ans[i]);
     }
     return 0;
 }
@@ -56,7 +57,7 @@ void levelOrder(gg root) {
                 q.push(i);
             }
         }
-        cout << (space ? " " : "") << ans;
+        print("{}{}", (space ? " " : ""), ans);
         space = true;
     }
 }

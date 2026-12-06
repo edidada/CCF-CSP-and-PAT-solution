@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -9,7 +10,7 @@ int main() {
     unordered_map<gg, gg> um;
     while (ni--) {
         cin >> ai;
-        cout << ++um[ai] << " ";
+        print("{} ", ++um[ai]);
     }
     return 0;
 }

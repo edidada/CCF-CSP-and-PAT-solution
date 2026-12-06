@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -17,6 +18,6 @@ int main() {
             q.push(t);
         }
     }
-    cout << q.front();
+    print("{}", q.front());
     return 0;
 }

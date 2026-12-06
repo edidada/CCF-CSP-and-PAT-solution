@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -19,11 +20,11 @@ int main() {
         }
     }
     for (gg i = 1; i <= ki; ++i) {
-        cout << i << " " << course[i].size() << "\n";
+        println("{} {}", i, course[i].size());
         sort(course[i].begin(), course[i].end(),
              [&names](gg a, gg b) { return names[a] < names[b]; });
         for (auto& s : course[i]) {
-            cout << names[s] << "\n";
+            println("{}", names[s]);
         }
     }
     return 0;

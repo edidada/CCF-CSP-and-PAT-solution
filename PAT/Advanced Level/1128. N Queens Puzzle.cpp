@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -15,12 +16,12 @@ int main() {
         for (gg i = 0; i < v.size(); ++i) {
             for (gg j = i + 1; j < v.size(); ++j) {
                 if (v[j] == v[i] or abs(j - i) == abs(v[j] - v[i])) {
-                    cout << "NO\n";
+                    println("NO");
                     goto loop;
                 }
             }
         }
-        cout << "YES\n";
+        println("YES");
     loop:;
     }
     return 0;

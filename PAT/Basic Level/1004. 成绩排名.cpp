@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 struct Student {
@@ -19,7 +20,6 @@ int main() {
         if (Min.score > temp.score)
             Min = temp;
     }
-    cout << Max.name << " " << Max.number << "\n"
-         << Min.name << " " << Min.number;
+    print("{} {}\n{} {}", Max.name, Max.number, Min.name, Min.number);
     return 0;
 }

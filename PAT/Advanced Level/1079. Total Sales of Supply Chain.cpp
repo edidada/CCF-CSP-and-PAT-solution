@@ -1,5 +1,6 @@
 //深度优先遍历
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 const gg MAX = 1e5 + 5;
@@ -30,9 +31,8 @@ int main() {
         }
     }
     dfs(0);
-    cout << fixed << setprecision(1)
-         << inner_product(price.begin(), price.begin() + ni, amount.begin(),
-                          0.0);
+    print("{:.1f}", inner_product(price.begin(), price.begin() + ni, amount.begin(),
+                                  0.0));
     return 0;
 }
 #if 0  //广度优先遍历（第二种解法，保留原文，不参与编译）
@@ -73,9 +73,8 @@ int main() {
         }
     }
     bfs(0);
-    cout << fixed << setprecision(1)
-         << inner_product(price.begin(), price.begin() + ni, amount.begin(),
-                          0.0);
+    print("{:.1f}", inner_product(price.begin(), price.begin() + ni, amount.begin(),
+                                  0.0));
     return 0;
 }
 #endif

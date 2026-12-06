@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 vector<gg> path;  //存储路径
@@ -8,9 +9,9 @@ void dfs(vector<gg>& v, gg root) {
     }
     if (root * 2 + 1 >= v.size()) {  //是叶子结点
         for (gg i : path) {
-            cout << i << " ";
+            print("{} ", i);
         }
-        cout << v[root] << "\n";
+        println("{}", v[root]);
         return;
     }
     path.push_back(v[root]);
@@ -29,11 +30,11 @@ int main() {
     }
     dfs(v, 0);
     if (is_heap(v.begin(), v.end())) {  //能构成大根堆
-        cout << "Max Heap\n";
+        println("Max Heap");
     } else if (is_heap(v.begin(), v.end(), greater<gg>())) {  //能构成小根堆
-        cout << "Min Heap\n";
+        println("Min Heap");
     } else {  //不能构成堆
-        cout << "Not Heap\n";
+        println("Not Heap");
     }
     return 0;
 }

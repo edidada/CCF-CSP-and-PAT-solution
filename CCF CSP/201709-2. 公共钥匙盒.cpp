@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 struct Key {  //钥匙编号，取/还时间，flag=0表示是还；flag=1表示是取
@@ -26,13 +27,13 @@ int main() {
         auto k = pq.top();
         pq.pop();
         if (k.flag == 1) {  //取钥匙
-            *find(v.begin(), v.end(), k.num) = -1;  //置为-1表示该挂钩没有放钥匙
+            *ranges::find(v, k.num) = -1;  //置为-1表示该挂钩没有放钥匙
         } else {  //还钥匙
-            *find(v.begin(), v.end(), -1) = k.num;  //找到最左边的空的挂钩放钥匙
+            *ranges::find(v, -1) = k.num;  //找到最左边的空的挂钩放钥匙
         }
     }
     for (gg i : v) {
-        cout << i << " ";
+        print("{} ", i);
     }
     return 0;
 }

@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 int main() {
     ios::sync_with_stdio(false);
@@ -9,6 +10,6 @@ int main() {
     double b = r1 * sin(p1) * r2 * cos(p2) + r1 * cos(p1) * r2 * sin(p2);
     a = a < 0 and a > -0.005 ? 0 : a;
     b = b < 0 and b > -0.005 ? 0 : b;
-    cout << fixed << setprecision(2) << a << showpos << b << 'i';
+    print("{:.2f}{:+.2f}i", a, b);  //实部和虚部都保留两位小数，虚部带符号
     return 0;
 }

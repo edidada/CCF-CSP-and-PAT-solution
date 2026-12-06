@@ -3,12 +3,13 @@ cmake_minimum_required(VERSION 3.16)
 project(ccf_csp_and_pat_solutions LANGUAGES CXX)
 
 # 每个 .cpp 都是一个独立程序（各自带 main），因此一个源文件对应一个可执行文件。
+# 全部题解基于 C++23：std::print/std::println 输出 + std::ranges 算法。
 # 默认构建类型：Release
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
     set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
 endif()
 
-set(CMAKE_CXX_STANDARD 14)
+set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
@@ -19,6 +20,13 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
                         -Wno-sign-compare -Wno-unused-but-set-variable)
 elseif(MSVC)
     add_compile_options(/O2 /utf-8 /EHsc)
+endif()
+
+# MinGW 的 <print> 把终端/编码相关符号放在 libstdc++exp 里，必须显式链接。
+# 注意要用 target_link_libraries：链接库必须排在目标文件之后，否则符号解析不到。
+set(_cxx23_extra_libs "")
+if(MINGW)
+    set(_cxx23_extra_libs stdc++exp)
 endif()
 
 # 收集所有题解源文件（新增文件后重新运行 cmake 即可自动纳入构建）
@@ -52,6 +60,9 @@ foreach(_src IN LISTS SOLUTION_SOURCES)
     set(_target "sol_${_index}_${_slug}")
 
     add_executable(${_target} "${_src}")
+    if(_cxx23_extra_libs)
+        target_link_libraries(${_target} PRIVATE ${_cxx23_extra_libs})
+    endif()
     set_target_properties(${_target} PROPERTIES
         OUTPUT_NAME "${_target}"
         FOLDER "solutions")

@@ -6,7 +6,7 @@
 
 本仓库是书籍《算法详解（C++11 语言描述）》的配套仓库，主要负责更新 CCF CSP 和 PAT 甲级乙级题解代码。书籍《算法详解（C++11 语言描述）》已在各大电商平台上架，搜索书名即可找到对应商品。关于书籍的勘误信息可参考[书籍勘误](书籍勘误.md)。
 
-有关 CCF CSP 考试的简介可参考[CCF CSP 认证考试在线评测系统](https://www.cnblogs.com/richenyunqi/p/14892974.html)，有关 PAT 考试的简介可参考[浙江大学计算机程序设计能力考试（PAT）简介](https://www.cnblogs.com/richenyunqi/p/14892982.html)。本仓库的代码会一直维护，每次考试后都会尽快更新新的题解，希望这一工作能够给予算法初学者们一定的帮助。由于 CCF CSP 和 PAT 考试都已支持 C++14 标准，**本仓库的所有题解代码均将基于 C++14 语法编写**。在编译本仓库的代码之前，最好选择支持 C++14 的编译环境。
+有关 CCF CSP 考试的简介可参考[CCF CSP 认证考试在线评测系统](https://www.cnblogs.com/richenyunqi/p/14892974.html)，有关 PAT 考试的简介可参考[浙江大学计算机程序设计能力考试（PAT）简介](https://www.cnblogs.com/richenyunqi/p/14892982.html)。本仓库的代码会一直维护，每次考试后都会尽快更新新的题解，希望这一工作能够给予算法初学者们一定的帮助。**本仓库的所有题解代码均基于 C++23 语法编写**，统一用 `std::print`/`std::println` 输出、用 `std::ranges` 系列算法处理区间，编译环境需要支持 C++23（GCC 14 及以上或 MSVC 19.43 及以上）。
 
 如果发现本仓库的代码有问题，欢迎通过提 issue 的方式给予说明，最好附上错误的输入数据或正确的题解代码。
 
@@ -17,6 +17,21 @@
 1. [CCF CSP 题解目录](题解目录/CCF%20CSP题解目录.md)
 2. [PAT 甲级题解目录](题解目录/PAT甲级题解目录.md)
 3. [PAT 乙级题解目录](题解目录/PAT乙级题解目录.md)
+
+## 构建与测试
+
+仓库自带 CMake 脚本，会为每个 `.cpp` 生成一个独立的可执行文件（每个题解都带 `main`，可单独提交到评测系统）：
+
+```bash
+# GCC 14+ / Clang 18+（Windows 上用 MinGW-w64 15+）
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+```
+
+- 每个目标名与源文件的对应关系写在构建目录的 `targets.tsv` 中；
+- 题解只接受题目给定的合法输入，空输入下行为未定义，因此 `ctest` 只做产物检查，不实际运行程序；
+- MinGW 下 `<print>` 的终端/编码符号位于 `libstdc++exp`，CMake 会在该平台自动追加链接，手工编译时需自行加 `-lstdc++exp`。
 
 ## 相关推荐
 

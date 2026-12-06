@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 using agg2 = array<gg, 2>;
@@ -34,6 +35,6 @@ int main() {
         }
         windows.push(max(c[0], t) + c[1]);
     }
-    cout << fixed << setprecision(1) << time / 60.0 / num;
+    print("{:.1f}", time / 60.0 / num);
     return 0;
 }

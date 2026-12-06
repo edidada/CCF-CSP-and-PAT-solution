@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 struct Player {  //运动员
@@ -13,8 +14,7 @@ struct Action {
 };
 bool operator<(const Action& a1, const Action& a2) { return a1.time > a2.time; }
 void output(gg time) {  //打印时间
-    cout << setfill('0') << setw(2) << time / 3600 << ":" << setw(2)
-         << time % 3600 / 60 << ":" << setw(2) << time % 60 << " ";
+    print("{:02}:{:02}:{:02} ", time / 3600, time % 3600 / 60, time % 60);
 }
 int main() {
     ios::sync_with_stdio(false);
@@ -80,7 +80,7 @@ int main() {
                 ++ans[num];
                 output(a.time);
                 output(a.time);
-                cout << "0\n";
+                println("0");
             }
         } else {  //球员离开，释放球台
             if (waitPlayers.empty()) {  //没有等待的球员，球台闲置
@@ -95,12 +95,12 @@ int main() {
                     num = waitVipPlayers.front();
                     waitVipPlayers.pop_front();
                     waitPlayers.erase(
-                        find(waitPlayers.begin(), waitPlayers.end(), num));
+                        ranges::find(waitPlayers, num));
                 } else {  //不是vip球台或是vip球台但没有vip球员等待，分配给队列首位的普通球员
                     num = waitPlayers.front();
                     waitPlayers.pop_front();
                     auto i =
-                        find(waitVipPlayers.begin(), waitVipPlayers.end(), num);
+                        ranges::find(waitVipPlayers, num);
                     if (i != waitVipPlayers.end()) {
                         waitVipPlayers.erase(i);
                     }
@@ -110,12 +110,12 @@ int main() {
                 ++ans[a.tableNum];
                 output(players[num].arrive);
                 output(a.time);
-                cout << round((a.time - players[num].arrive) / 60.0) << "\n";
+                println("{:g}", round((a.time - players[num].arrive) / 60.0));
             }
         }
     }
     for (gg i = 0; i < ki; ++i) {  //输出所有球台接待的次数
-        cout << (i == 0 ? "" : " ") << ans[i];
+        print("{}{}", i == 0 ? "" : " ", ans[i]);
     }
     return 0;
 }

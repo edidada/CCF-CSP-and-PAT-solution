@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -11,7 +12,7 @@ int main() {
     string ans;
     for (auto& i : v) {
         getline(cin, i);
-        reverse(i.begin(), i.end());
+        ranges::reverse(i);
         m = min(m, (gg)i.size());
     }
     for (gg i = 0; i < m; ++i) {
@@ -23,7 +24,7 @@ int main() {
         ans.push_back(v[0][i]);
     }
 loop:
-    reverse(ans.begin(), ans.end());
-    cout << (ans.empty() ? "nai" : ans);
+    ranges::reverse(ans);
+    print("{}", (ans.empty() ? "nai" : ans));
     return 0;
 }

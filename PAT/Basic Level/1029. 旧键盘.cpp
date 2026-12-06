@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 int main() {
     ios::sync_with_stdio(false);
@@ -10,7 +11,7 @@ int main() {
         h[toupper(c)] = true;
     for (char c : s1) {
         if (not h[toupper(c)]) {
-            cout << (char)toupper(c);
+            print("{}", (char)toupper(c));
             h[toupper(c)] = true;  //保证坏掉的键只输出一次
         }
     }

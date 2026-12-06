@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -12,6 +13,6 @@ int main() {
     gg i = 0;
     while (di > month[++i])
         di -= month[i];
-    cout << i << '\n' << di;
+    print("{}\n{}", i, di);
     return 0;
 }

@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -7,7 +8,6 @@ int main() {
     gg ai, bi;
     cin >> ai >> bi;
     ai = round((bi - ai) / 100.0);
-    cout << setfill('0') << setw(2) << ai / 3600 << ":" << setw(2)
-         << ai / 60 % 60 << ":" << setw(2) << ai % 60;
+    print("{:02}:{:02}:{:02}", ai / 3600, ai / 60 % 60, ai % 60);
     return 0;
 }

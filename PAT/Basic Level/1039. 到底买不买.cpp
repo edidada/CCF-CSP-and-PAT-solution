@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -16,6 +17,6 @@ int main() {
     for (int i : h) {
         i > 0 ? k1 += i : k2 -= i;
     }
-    k2 > 0 ? cout << "No " << k2 : cout << "Yes " << k1;
+    k2 > 0 ? print("No {}", k2): print("Yes {}", k1);
     return 0;
 }

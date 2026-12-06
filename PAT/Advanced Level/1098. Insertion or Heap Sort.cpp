@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -27,18 +28,18 @@ int main() {
     }
     for (gg i = 0; i < inserts.size(); ++i) {  //确认是否是插入排序
         if (inserts[i] == v2) {
-            cout << "Insertion Sort\n";
+            println("Insertion Sort");
             for (gg j = 0; j < ni; ++j) {
-                cout << inserts[i + 1][j] << (j == ni - 1 ? "\n" : " ");
+                print("{}{}", inserts[i + 1][j], (j == ni - 1 ? "\n" : " "));
             }
             break;
         }
     }
     for (gg i = 0; i < heaps.size(); ++i) {  //确认是否是堆排序
         if (heaps[i] == v2) {
-            cout << "Heap Sort\n";
+            println("Heap Sort");
             for (gg j = 0; j < ni; ++j) {
-                cout << heaps[i + 1][j] << (j == ni - 1 ? "\n" : " ");
+                print("{}{}", heaps[i + 1][j], (j == ni - 1 ? "\n" : " "));
             }
             break;
         }

@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -22,11 +23,11 @@ int main() {
         }
         t += ai;  //存储最终的总苹果数
     }
-    d = count(f.begin(), f.end(), true);  //计算有多少棵果树有苹果掉落
+    d = ranges::count(f, true);  //计算有多少棵果树有苹果掉落
     for (gg i = 0; i < ni; ++i) {  //统计连续3棵苹果树有苹果掉落的组数
         if (f[i] and f[(i + 1) % ni] and f[(i + 2) % ni])
             ++e;
     }
-    cout << t << " " << d << " " << e;
+    print("{} {} {}", t, d, e);
     return 0;
 }

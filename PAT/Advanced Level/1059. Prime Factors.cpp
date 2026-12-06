@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 map<gg, gg> factor;  //质因子按升序排序，这里要使用map
@@ -29,15 +30,15 @@ int main() {
     gg ni;
     cin >> ni;
     if (ni == 1) {  // N==1时要进行特判断
-        cout << "1=1";
+        print("1=1");
         return 0;
     }
     getFactor(ni);
-    cout << ni << "=";
+    print("{}=", ni);
     for (auto i = factor.begin(); i != factor.end(); ++i) {
-        cout << (i == factor.begin() ? "" : "*") << i->first;
+        print("{}{}", (i == factor.begin() ? "" : "*"), i->first);
         if (i->second > 1) {
-            cout << "^" << i->second;
+            print("^{}", i->second);
         }
     }
     return 0;

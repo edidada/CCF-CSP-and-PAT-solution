@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 const gg MAX = 1005;
@@ -12,8 +13,7 @@ gg findRoot(gg x) { return ufs[x] == x ? x : ufs[x] = findRoot(ufs[x]); }
 gg Kruskal() {
     iota(ufs.begin(), ufs.end(), 0);
     gg sumCost = 0;
-    sort(edges.begin(), edges.end(),
-         [](const Edge& e1, const Edge& e2) { return e1.cost < e2.cost; });
+    ranges::sort(edges, [](const Edge& e1, const Edge& e2) { return e1.cost < e2.cost; });
     for (auto& e : edges) {
         gg ua = findRoot(e.u), ub = findRoot(e.v);
         if (ua != ub) {
@@ -33,6 +33,6 @@ int main() {
         cin >> ai >> bi >> ci;
         edges.push_back(Edge(ai, bi, ci));
     }
-    cout << Kruskal();
+    print("{}", Kruskal());
     return 0;
 }

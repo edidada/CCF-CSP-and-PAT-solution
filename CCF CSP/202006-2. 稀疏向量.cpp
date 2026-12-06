@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -15,6 +16,6 @@ int main() {
         cin >> xi >> yi;
         ans += um[xi] * yi;
     }
-    cout << ans;
+    print("{}", ans);
     return 0;
 }

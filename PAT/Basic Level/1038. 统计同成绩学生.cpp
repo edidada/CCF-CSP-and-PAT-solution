@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -14,7 +15,7 @@ int main() {
     cin >> n;
     for (int i = 0; i < n; ++i) {
         cin >> a;
-        cout << (i == 0 ? "" : " ") << h[a];
+        print("{}{}", (i == 0 ? "" : " "), h[a]);
     }
     return 0;
 }

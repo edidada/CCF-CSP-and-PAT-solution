@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -28,11 +29,11 @@ int main() {
             continue;
         }
         if (h[si[i]] == 1) {  //是坏键且未输出过
-            cout << si[i];
+            print("{}", si[i]);
             h[si[i]] = 2;
         }
         i += ki;
     }
-    cout << "\n" << ans;
+    print("\n{}", ans);
     return 0;
 }

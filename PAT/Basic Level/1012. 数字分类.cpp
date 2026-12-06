@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -28,12 +29,13 @@ int main() {
         }
     }
     for (int i = 0; i < 5; ++i) {
-        cout << (i == 0 ? "" : " ");
+        print("{}", i == 0 ? "" : " ");
         if (num[i] == 0) {
-            cout << 'N';
+            print("N");
+        } else if (i == 3) {  // A[4]保留一位小数
+            print("{:.1f}", ans[i] * 1.0 / num[i]);
         } else {
-            cout << fixed << setprecision(i == 3 ? 1 : 0)
-                 << (i == 3 ? ans[i] * 1.0 / num[i] : ans[i] * 1.0);
+            print("{:.0f}", ans[i] * 1.0);
         }
     }
     return 0;

@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -12,10 +13,10 @@ int main() {
     }
     while (mi--) {
         cin >> pi >> qi;
-        lst.insert(next(lst.erase(find(lst.begin(), lst.end(), pi)), qi), pi);
+        lst.insert(next(lst.erase(ranges::find(lst, pi)), qi), pi);
     }
     for (gg i : lst) {
-        cout << i << " ";
+        print("{} ", i);
     }
     return 0;
 }

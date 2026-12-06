@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 gg gcd(gg a, gg b) { return b == 0 ? a : gcd(b, a % b); }
@@ -52,15 +53,15 @@ F Div(const F& f1, const F& f2) {
 }
 void output(const F& f) {
     if (f[0] < 0)
-        cout << '(';
+        print("(");
     if (f[1] == 1) {
-        cout << f[0];
+        print("{}", f[0]);
     } else if (abs(f[0]) < f[1]) {
-        cout << f[0] << "/" << f[1];
+        print("{}/{}", f[0], f[1]);
     } else
-        cout << f[0] / f[1] << " " << abs(f[0]) % f[1] << "/" << f[1];
+        print("{} {}/{}", f[0] / f[1], abs(f[0]) % f[1], f[1]);
     if (f[0] < 0)
-        cout << ')';
+        print(")");
 }
 int main() {
     ios::sync_with_stdio(false);
@@ -72,15 +73,15 @@ int main() {
         {'+', Plus}, {'-', Sub}, {'*', Multiply}, {'/', Div}};
     for (char c : {'+', '-', '*', '/'}) {
         output(f1);
-        cout << ' ' << c << ' ';
+        print(" {} ", c);
         output(f2);
-        cout << " = ";
+        print(" = ");
         if (c == '/' and f2[0] == 0) {
-            cout << "Inf\n";
+            println("Inf");
         } else {
             auto f3 = um[c](f1, f2);
             output(f3);
-            cout << '\n';
+            println();
         }
     }
     return 0;

@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -26,7 +27,7 @@ int main() {
         }
     }
     for (auto& i : balls) {
-        cout << i[0] << " ";
+        print("{} ", i[0]);
     }
     return 0;
 }

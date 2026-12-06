@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -20,7 +21,7 @@ int main() {
     }
     string s = "SHCDJ";
     for (int i = 0; i < 54; ++i) {  //输出最终结果
-        cout << (i > 0 ? " " : "") << s[ans[i] / 13] << ans[i] % 13 + 1;
+        print("{}{}{}", (i > 0 ? " " : ""), s[ans[i] / 13], ans[i] % 13 + 1);
     }
     return 0;
 }

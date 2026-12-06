@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -30,7 +31,7 @@ int main() {
                 out += v[ai - 1] + (i == 0 ? "(" : i == 3 ? ")" : "");
             }
         }
-        f ? cout << out << '\n' : cout << "Are you kidding me? @\\/@\n";
+        f ? println("{}", out): println("Are you kidding me? @\\/@");
     }
     return 0;
 }

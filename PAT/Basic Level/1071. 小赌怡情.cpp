@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -9,19 +10,16 @@ int main() {
     while (ki--) {
         cin >> n1 >> b >> t >> n2;
         if (t > ti) {
-            cout << "Not enough tokens.  Total = " << ti
-                 << ".\n";
+            println("Not enough tokens.  Total = {}.", ti);
         } else {
             if ((b == 0 and n1 > n2) or (b == 1 and n1 < n2)) {
                 ti += t;
-                cout << "Win " << t << "!  Total = " << ti
-                     << ".\n";
+                println("Win {}!  Total = {}.", t, ti);
             } else {
                 ti -= t;
-                cout << "Lose " << t << ".  Total = " << ti
-                     << ".\n";
+                println("Lose {}.  Total = {}.", t, ti);
                 if (ti == 0) {
-                    cout << "Game Over.\n";
+                    println("Game Over.");
                     break;
                 }
             }

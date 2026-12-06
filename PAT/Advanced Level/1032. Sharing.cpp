@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -19,12 +20,12 @@ int main() {
         start1 = input[start1].second;
     }
     while (start2 != -1) {
-        if (us.count(start2)) {
-            cout << setfill('0') << setw(5) << start2;
+        if (us.contains(start2)) {
+            print("{:05}", start2);
             return 0;
         }
         start2 = input[start2].second;
     }
-    cout << "-1";
+    print("-1");
     return 0;
 }

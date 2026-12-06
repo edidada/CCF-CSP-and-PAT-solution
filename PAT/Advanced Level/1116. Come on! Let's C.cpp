@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 bool isPrime(gg n) {
@@ -21,8 +22,7 @@ int main() {
     cin >> ki;
     while (ki--) {
         cin >> si;
-        cout << si << ": " << (um.count(si) ? um[si] : "Are you kidding?")
-             << "\n";
+        println("{}: {}", si, (um.count(si) ? um[si] : "Are you kidding?"));
         if (um.count(si)) {
             um[si] = "Checked";
         }

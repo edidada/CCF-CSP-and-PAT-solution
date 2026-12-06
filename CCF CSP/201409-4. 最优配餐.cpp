@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 using agg2 = array<gg, 2>;
@@ -45,6 +46,6 @@ int main() {
             }
         }
     }
-    cout << ans;
+    print("{}", ans);
     return 0;
 }

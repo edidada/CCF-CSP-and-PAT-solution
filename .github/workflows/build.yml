@@ -2,7 +2,7 @@ name: build
 
 on:
   push:
-    branches: [master]
+    branches: [master, bcpp23]
   pull_request:
   workflow_dispatch:
 
@@ -13,24 +13,29 @@ concurrency:
 jobs:
   build-and-test:
     name: 构建全部题解并运行测试
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
 
     steps:
       - name: 检出代码
         uses: actions/checkout@v5
 
+      - name: 安装 GCC 14（C++23 的 <print> 需要 GCC 14+）
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++-14
+
       - name: 工具链版本
         run: |
           cmake --version
           ninja --version
-          g++ --version
+          g++-14 --version
 
       - name: 配置（CMake + Ninja + Release）
         run: >
           cmake -S . -B build -G Ninja
           -DCMAKE_BUILD_TYPE=Release
-          -DCMAKE_CXX_COMPILER=g++
+          -DCMAKE_CXX_COMPILER=g++-14
 
       - name: 构建全部源文件
         run: |

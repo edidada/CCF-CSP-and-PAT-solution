@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -20,11 +21,11 @@ int main() {
         }
         for (auto& e : edges) {
             if (colors[e[0]] == colors[e[1]]) {
-                cout << "No\n";
+                println("No");
                 goto loop;
             }
         }
-        cout << us.size() << "-coloring\n";
+        println("{}-coloring", us.size());
     loop:;
     }
     return 0;

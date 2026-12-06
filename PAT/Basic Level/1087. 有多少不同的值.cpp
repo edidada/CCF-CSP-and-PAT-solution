@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -10,6 +11,6 @@ int main() {
     for (gg i = 1; i <= ni; ++i) {
         us.insert(i / 2 + i / 3 + i / 5);
     }
-    cout << us.size();
+    print("{}", us.size());
     return 0;
 }

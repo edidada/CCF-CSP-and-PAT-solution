@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -12,19 +13,18 @@ int main() {
     while (ni--) {
         cin >> si;
         if (not regex_match(si, r) or stod(si) > 1000 or stod(si) < -1000) {
-            cout << "ERROR: " << si << " is not a legal number\n";
+            println("ERROR: {} is not a legal number", si);
         } else {
             ++num;
             sum += stod(si);
         }
     }
-    cout << fixed << setprecision(2);
     if (num == 0) {
-        cout << "The average of 0 numbers is Undefined";
+        print("The average of 0 numbers is Undefined");
     } else if (num == 1) {
-        cout << "The average of 1 number is " << sum;
+        print("The average of 1 number is {:.2f}", sum);
     } else {
-        cout << "The average of " << num << " numbers is " << sum / num;
+        print("The average of {} numbers is {:.2f}", num, sum / num);
     }
     return 0;
 }

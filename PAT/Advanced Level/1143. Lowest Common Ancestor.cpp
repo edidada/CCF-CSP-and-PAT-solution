@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -14,17 +15,15 @@ int main() {
         cin >> u >> v;
         bool f1 = us.count(u), f2 = us.count(v);
         if (not f1 and not f2) {
-            cout << "ERROR: " << u << " and " << v << " are not found.\n";
+            println("ERROR: {} and {} are not found.", u, v);
         } else if (not f1 or not f2) {
-            cout << "ERROR: " << (not f1 ? u : v) << " is not found.\n";
+            println("ERROR: {} is not found.", (not f1 ? u : v));
         } else {
-            gg ans = *find_if(pre.begin(), pre.end(),
-                              [u, v](gg a) { return (a - u) * (a - v) <= 0; });
+            gg ans = *ranges::find_if(pre, [u, v](gg a) { return (a - u) * (a - v) <= 0; });
             if (ans == u or ans == v) {
-                cout << (ans == u ? u : v) << " is an ancestor of "
-                     << (ans == u ? v : u) << ".\n";
+                println("{} is an ancestor of {}.", (ans == u ? u : v), (ans == u ? v : u));
             } else {
-                cout << "LCA of " << u << " and " << v << " is " << ans << ".\n";
+                println("LCA of {} and {} is {}.", u, v, ans);
             }
         }
     }

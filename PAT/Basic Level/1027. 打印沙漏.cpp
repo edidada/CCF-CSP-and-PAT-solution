@@ -1,5 +1,6 @@
 //二维数组输出方式
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -25,12 +26,12 @@ int main() {
             if (ans[i][j] != ' ') {
                 output = false;
             }
-            cout << ans[i][j];
+            print("{}", ans[i][j]);
         }
-        cout << '\n';
+        println();
     }
     //输出剩余字符个数
-    cout << ni - 2 * k * k + 1;
+    print("{}", ni - 2 * k * k + 1);
     return 0;
 }
 #if 0  //直接输出方式（第二种解法，保留原文，不参与编译）
@@ -49,24 +50,24 @@ int main() {
     gg space = 0;
     for (gg i = row; i >= 1; i -= 2) {
         for (gg j = 0; j < space; ++j)
-            cout << ' ';
+            print(" ");
         ++space;
         for (gg j = 0; j < i; ++j)
-            cout << ci;
-        cout << '\n';
+            print("{}", ci);
+        println();
     }
     --space;
     //输出下半部分
     for (gg i = 3; i <= row; i += 2) {
         --space;
         for (gg j = 0; j < space; ++j)
-            cout << ' ';
+            print(" ");
         for (gg j = 0; j < i; ++j)
-            cout << ci;
-        cout << '\n';
+            print("{}", ci);
+        println();
     }
     //输出剩余字符个数
-    cout << ni - 2 * k * k + 1;
+    print("{}", ni - 2 * k * k + 1);
     return 0;
 }
 #endif

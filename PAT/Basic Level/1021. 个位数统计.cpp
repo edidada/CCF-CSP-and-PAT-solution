@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -12,7 +13,7 @@ int main() {
     }
     for (int i = 0; i < h.size(); ++i) {
         if (h[i] > 0) {
-            cout << i << ':' << h[i] << '\n';
+            println("{}:{}", i, h[i]);
         }
     }
     return 0;

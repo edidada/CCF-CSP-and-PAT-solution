@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -17,6 +18,6 @@ int main() {
             ans = max(ans, (j - i + 1) * m);
         }
     }
-    cout << ans;
+    print("{}", ans);
     return 0;
 }

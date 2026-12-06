@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 void getPostFromBSTPre(vector<gg>& pre, gg left, gg right, vector<gg>& post,
@@ -34,13 +35,13 @@ int main() {
     getPostFromBSTPre(pre, 0, ni - 1, post1, true);
     getPostFromBSTPre(pre, 0, ni - 1, post2, false);
     if (post1.size() == ni or post2.size() == ni) {
-        cout << "YES\n";
+        println("YES");
         auto& post = post1.size() == ni ? post1 : post2;
         for (gg i = 0; i < ni; ++i) {
-            cout << (i == 0 ? "" : " ") << post[i];
+            print("{}{}", (i == 0 ? "" : " "), post[i]);
         }
     } else {
-        cout << "NO\n";
+        println("NO");
     }
     return 0;
 }

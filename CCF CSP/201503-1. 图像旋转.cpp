@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -14,9 +15,9 @@ int main() {
     }
     for (gg j = mi - 1; j >= 0; --j) {
         for (gg i = 0; i < ni; ++i) {
-            cout << ai[i][j] << " ";
+            print("{} ", ai[i][j]);
         }
-        cout << "\n";
+        println();
     }
     return 0;
 }

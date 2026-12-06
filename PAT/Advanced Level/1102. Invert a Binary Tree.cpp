@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 const gg MAX = 15;
@@ -8,7 +9,7 @@ void inOrder(gg root, gg& n) {
     if (root == -1)
         return;
     inOrder(tree[root][0], n);
-    cout << root << (++n == ni ? "\n" : " ");
+    print("{}{}", root, (++n == ni ? "\n" : " "));
     inOrder(tree[root][1], n);
 }
 void levelOrder(gg root) {
@@ -18,7 +19,7 @@ void levelOrder(gg root) {
     while (not q.empty()) {
         auto t = q.front();
         q.pop();
-        cout << t << (++n == ni ? "\n" : " ");
+        print("{}{}", t, (++n == ni ? "\n" : " "));
         if (tree[t][0] != -1)
             q.push(tree[t][0]);
         if (tree[t][1] != -1)
@@ -42,7 +43,7 @@ int main() {
             f[stoll(s2)] = true;
         }
     }
-    gg root = find(f.begin(), f.end(), false) - f.begin();
+    gg root = ranges::find(f, false) - f.begin();
     levelOrder(root);
     gg n = 0;
     inOrder(root, n);

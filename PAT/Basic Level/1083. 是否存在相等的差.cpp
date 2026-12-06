@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -13,7 +14,7 @@ int main() {
     }
     for (auto& i : m) {
         if (i.second > 1)
-            cout << i.first << ' ' << i.second << '\n';
+            println("{} {}", i.first, i.second);
     }
     return 0;
 }

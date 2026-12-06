@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -14,11 +15,11 @@ int main() {
         while (i < v.size() and us.count(v[i]))  //中过奖则顺取下一位
             ++i;
         if (i < v.size()) {
-            cout << v[i] << '\n';
+            println("{}", v[i]);
             us.insert(v[i]);
         }
     }
     if (us.empty())  //没有人中过奖
-        cout << "Keep going...";
+        print("Keep going...");
     return 0;
 }

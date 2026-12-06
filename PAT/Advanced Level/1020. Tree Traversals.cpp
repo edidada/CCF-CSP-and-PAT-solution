@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 struct BTNode {
@@ -9,7 +10,7 @@ struct BTNode {
 BTNode* buildTree(vector<gg>& post, vector<gg>& in, gg r, gg left, gg right) {
     if (left > right)
         return nullptr;
-    gg i = find(in.begin(), in.end(), post[r]) - in.begin();
+    gg i = ranges::find(in, post[r]) - in.begin();
     auto root = new BTNode(post[r]);
     root->left = buildTree(post, in, r - 1 - (right - i), left, i - 1);
     root->right = buildTree(post, in, r - 1, i + 1, right);
@@ -22,7 +23,7 @@ void levelOrder(BTNode* root) {
     while (not q.empty()) {
         auto t = q.front();
         q.pop();
-        cout << (space ? " " : "") << t->val;
+        print("{}{}", (space ? " " : ""), t->val);
         if (t->left)
             q.push(t->left);
         if (t->right)

@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -23,11 +24,11 @@ int main() {
             }
         }
         if (m[sum % 11] != si.back() or not f) {
-            cout << si << '\n';
+            println("{}", si);
             pass = false;
         }
     }
     if (pass)
-        cout << "All passed";
+        print("All passed");
     return 0;
 }

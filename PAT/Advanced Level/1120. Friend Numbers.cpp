@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -16,9 +17,9 @@ int main() {
         } while (ai != 0);
         s.insert(sum);
     }
-    cout << s.size() << '\n';
+    println("{}", s.size());
     for (auto i = s.begin(); i != s.end(); ++i) {
-        cout << (i == s.begin() ? "" : " ") << *i;
+        print("{}{}", (i == s.begin() ? "" : " "), *i);
     }
     return 0;
 }

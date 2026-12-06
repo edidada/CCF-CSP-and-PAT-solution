@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 struct Customer {
@@ -26,7 +27,7 @@ int main() {
             customers.pop();
             peopleNum[c.w]--;
         }
-        gg j = min_element(peopleNum.begin(), peopleNum.end()) - peopleNum.begin();
+        gg j = ranges::min_element(peopleNum) - peopleNum.begin();
         peopleNum[j]++;
         if (time[j] >= endTime) {  //开始服务时间超过17:00，该顾客不能被服务
             continue;
@@ -38,10 +39,9 @@ int main() {
     for (gg i = 0; i < qi; ++i) {
         cin >> ai;
         if (ans[ai - 1] == INT_MAX) {
-            cout << "Sorry\n";
+            println("Sorry");
         } else {
-            cout << setfill('0') << setw(2) << ans[ai - 1] / 60 << ":" << setw(2)
-                 << ans[ai - 1] % 60 << "\n";
+            println("{:02}:{:02}", ans[ai - 1] / 60, ans[ai - 1] % 60);
         }
     }
     return 0;

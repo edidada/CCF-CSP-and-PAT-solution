@@ -1,5 +1,6 @@
 // 将输入数据统一转换到最小单位，进行指定运算后，再将得到的结果转换到所要输出的格式
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -11,7 +12,7 @@ int main() {
     //将输入数据统一转换到最小单位
     gg t1 = (g1 * 17 + s1) * 29 + k1, t2 = (g2 * 17 + s2) * 29 + k2;
     t2 -= t1;
-    cout << t2 / 29 / 17 << '.' << abs(t2) / 29 % 17 << '.' << abs(t2) % 29;
+    print("{}.{}.{}", t2 / 29 / 17, abs(t2) / 29 % 17, abs(t2) % 29);
     return 0;
 }
 #if 0  // 从最小单位开始进行指定运算，向上级单位产生进位或借位，得出最终结果。（第二种解法，保留原文，不参与编译）
@@ -31,7 +32,7 @@ int main() {
     char c;  //读取小数点
     cin >> t1.g >> c >> t1.s >> c >> t1.k >> t2.g >> c >> t2.s >> c >> t2.k;
     if (t2 < t1) {
-        cout << '-';
+        print("-");
         swap(t1, t2);
     }
     if (t2.k < t1.k) {  //向高位借位
@@ -42,7 +43,7 @@ int main() {
         t2.s = t2.s + 17;
         --t2.g;
     }
-    cout << t2.g - t1.g << '.' << t2.s - t1.s << '.' << t2.k - t1.k;
+    print("{}.{}.{}", t2.g - t1.g, t2.s - t1.s, t2.k - t1.k);
     return 0;
 }
 #endif

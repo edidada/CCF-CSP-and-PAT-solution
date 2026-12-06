@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 vector<gg> decToR(gg n, gg R) {
@@ -7,7 +8,7 @@ vector<gg> decToR(gg n, gg R) {
         ans.push_back(n % R);  //取余
         n /= R;  //除基
     } while (n != 0);  // n==0时跳出循环
-    reverse(ans.begin(), ans.end());  //翻转整个数组
+    ranges::reverse(ans);  //翻转整个数组
     return ans;
 }
 int main() {
@@ -17,6 +18,6 @@ int main() {
     cin >> ai >> bi >> di;
     ai += bi;
     for (auto i : decToR(ai, di))
-        cout << i;
+        print("{}", i);
     return 0;
 }

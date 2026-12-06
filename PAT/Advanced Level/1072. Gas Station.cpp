@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 const gg MAX = 1050;
@@ -14,7 +15,7 @@ gg getNum(const string& s) {  //将Gi加油站映射为N+i号结点
     return s[0] == 'G' ? stoll(s.substr(1)) + ni : stoll(s);
 }
 void Dijkstra(gg s) {
-    fill(dis.begin(), dis.end(), INT_MAX);
+    ranges::fill(dis, INT_MAX);
     priority_queue<agg2, vector<agg2>, greater<agg2>> pq;
     dis[s] = 0;
     pq.push({0, s});
@@ -49,10 +50,9 @@ int main() {
     for (gg i = 1; i <= mi; ++i) {
         Dijkstra(ni + i);
         //计算最近距离、最远距离、平均距离
-        gg curmind = *min_element(dis.begin() + 1, dis.begin() + ni + 1),
-           curmaxd = *max_element(dis.begin() + 1, dis.begin() + ni + 1);
-        double curavgd =
-            accumulate(dis.begin() + 1, dis.begin() + ni + 1, 0) * 1.0 / ni;
+        auto dst = span(dis).subspan(1, ni);
+        gg curmind = ranges::min(dst), curmaxd = ranges::max(dst);
+        double curavgd = ranges::fold_left(dst, 0LL, plus<>()) * 1.0 / ni;
         //更新相关信息
         if (curmaxd <= di and
             (curmind > mind or (curmind == mind and curavgd < avgd))) {
@@ -62,11 +62,10 @@ int main() {
         }
     }
     if (ans == -1) {
-        cout << "No Solution";
+        print("No Solution");
     } else {
-        cout << "G" << ans << "\n"
-             << fixed << setprecision(1) << mind * 1.0 << " " << setprecision(1)
-             << avgd;
+        println("G{}", ans);
+        print("{:.1f} {:.1f}", mind * 1.0, avgd);
     }
     return 0;
 }

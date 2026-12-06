@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -28,14 +29,14 @@ int main() {
         }
         // type为0/1/2分别表示无序列表、标题、段落
         gg type = i[0][0] == '*' ? 0 : i[0][0] == '#' ? 1 : 2;
-        cout << (type == 0 ? "<ul>\n" : type == 2 ? "<p>" : "");
+        print("{}", (type == 0 ? "<ul>\n" : type == 2 ? "<p>" : ""));
         for (gg j = 0; j < i.size(); ++j) {
             for (auto& k : r) {
                 i[j] = regex_replace(i[j], k.first, k.second);
             }
-            cout << i[j] << (j == i.size() - 1 ? "" : "\n");
+            print("{}{}", i[j], (j == i.size() - 1 ? "" : "\n"));
         }
-        cout << (type == 0 ? "\n</ul>" : type == 2 ? "</p>" : "") << "\n";
+        println("{}", (type == 0 ? "\n</ul>" : type == 2 ? "</p>" : ""));
     }
     return 0;
 }

@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 const gg MAX = 105;
@@ -22,7 +23,7 @@ void levelOrder(gg root) {
     while (not q.empty()) {
         auto t = q.front();
         q.pop();
-        cout << (t == 0 ? "" : " ") << tree[t].val;
+        print("{}{}", (t == 0 ? "" : " "), tree[t].val);
         if (tree[t].left != -1)
             q.push(tree[t].left);
         if (tree[t].right != -1)

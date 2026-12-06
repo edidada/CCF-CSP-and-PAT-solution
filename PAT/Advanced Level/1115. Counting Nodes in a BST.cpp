@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 vector<gg> level;
@@ -38,6 +39,6 @@ int main() {
     }
     preOrder(root, 0);
     gg k1 = level.back(), k2 = level.size() > 1 ? level[level.size() - 2] : 0;
-    cout << k1 << " + " << k2 << " = " << (k1 + k2);
+    print("{} + {} = {}", k1, k2, (k1 + k2));
     return 0;
 }

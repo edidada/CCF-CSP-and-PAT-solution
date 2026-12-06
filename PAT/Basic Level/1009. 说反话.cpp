@@ -1,5 +1,6 @@
 //第一种方法：使用栈
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 int main() {
     ios::sync_with_stdio(false);
@@ -10,9 +11,9 @@ int main() {
         st.push(s);
     }
     while (not st.empty()) {
-        cout << st.top();
+        print("{}", st.top());
         st.pop();
-        cout << (st.empty() ? "" : " ");
+        print("{}", (st.empty() ? "" : " "));
     }
     return 0;
 }
@@ -28,7 +29,7 @@ int main() {
         v.push_back(s);
     }
     for (auto i = v.rbegin(); i != v.rend(); ++i) {
-        cout << (i == v.rbegin() ? "" : " ") << *i;
+        print("{}{}", (i == v.rbegin() ? "" : " "), *i);
     }
     return 0;
 }

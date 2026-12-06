@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 struct Person {
@@ -21,6 +22,6 @@ int main() {
             out = temp;
         }
     }
-    cout << in.name << " " << out.name;
+    print("{} {}", in.name, out.name);
     return 0;
 }

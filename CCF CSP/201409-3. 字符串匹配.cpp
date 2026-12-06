@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -11,7 +12,7 @@ int main() {
     regex r(si, mi == 0 ? regex::icase : regex::ECMAScript);
     while (cin >> si) {
         if (regex_search(si, r)) {
-            cout << si << "\n";
+            println("{}", si);
         }
     }
     return 0;

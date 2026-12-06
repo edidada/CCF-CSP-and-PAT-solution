@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -10,7 +11,7 @@ int main() {
     for (gg& i : ai) {
         cin >> i;
     }
-    sort(ai.begin(), ai.end(), greater<gg>());
+    ranges::sort(ai, greater<gg>());
     for (n = gg(sqrt(ni)); n > 0; --n) {  //枚举n
         if (ni % n == 0) {
             m = ni / n;
@@ -32,9 +33,9 @@ int main() {
     }
     for (auto& i : ans) {
         for (gg j = 0; j < i.size(); ++j) {
-            cout << (j == 0 ? "" : " ") << i[j];
+            print("{}{}", (j == 0 ? "" : " "), i[j]);
         }
-        cout << "\n";
+        println();
     }
     return 0;
 }

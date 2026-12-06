@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 struct Edge {  //边的类，存储两个端点u,v和边的权值cost
@@ -20,8 +21,7 @@ int main() {
     }
     iota(ufs.begin(), ufs.end(), 0);
     gg cost = 0;  //存储最长边的长度
-    sort(edges.begin(), edges.end(),
-         [](const Edge& e1, const Edge& e2) { return e1.cost < e2.cost; });
+    ranges::sort(edges, [](const Edge& e1, const Edge& e2) { return e1.cost < e2.cost; });
     for (gg i = 0; i < edges.size() and findRoot(1) != findRoot(ni); ++i) {
         gg ua = findRoot(edges[i].u), ub = findRoot(edges[i].v);
         if (ua != ub) {
@@ -29,6 +29,6 @@ int main() {
             ufs[ua] = ub;
         }
     }
-    cout << cost;
+    print("{}", cost);
     return 0;
 }

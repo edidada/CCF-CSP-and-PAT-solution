@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -12,6 +13,6 @@ int main() {
         cin >> ai >> bi;
         ans = max(ans, hypot(ai, bi));
     }
-    cout << fixed << setprecision(2) << ans;
+    print("{:.2f}", ans);
     return 0;
 }

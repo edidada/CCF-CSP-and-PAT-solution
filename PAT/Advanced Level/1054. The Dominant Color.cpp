@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <print>
 using namespace std;
 using gg = long long;
 int main() {
@@ -13,7 +14,7 @@ int main() {
     }
     for (auto& i : um) {
         if (i.second * 2 > mi * ni) {
-            cout << i.first;
+            print("{}", i.first);
         }
     }
     return 0;
