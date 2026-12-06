@@ -1,7 +1,7 @@
 #include <bits/stdc++.h>
 #include <print>
 using namespace std;
-int a, b, c, y1, y2;
+int a, b, c, yearFrom, yearTo;
 int monthdays[13] = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};  //平年时每个月有多少天
 int daysOfMonth(int y, int m) {  //判断y年m月有几天
     if ((y % 400 == 0 || y % 4 == 0 && y % 100 != 0) && m == 2)  //y年是闰年且查询2月有几天
@@ -18,9 +18,9 @@ int determineWeek(int y, int m, int d, int week = 2) {  //根据1850年1月1日�
     return (week + d - 1) % 7;  //返回周几
 }
 int main() {
-    cin >> a >> b >> c >> y1 >> y2;
+    cin >> a >> b >> c >> yearFrom >> yearTo;
     c %= 7;  //周日用0表示
-    for (int i = y1; i <= y2; ++i) {
+    for (int i = yearFrom; i <= yearTo; ++i) {
         int week = determineWeek(i, a, 1);  //确定i年a月1日是周几
         int day = 1 + (c + 7 - week) % 7 + 7 * (b - 1);  //确定i年a月第b个周c是几号
         if (day <= daysOfMonth(i, a))  //日期小于等于a月最大天数
