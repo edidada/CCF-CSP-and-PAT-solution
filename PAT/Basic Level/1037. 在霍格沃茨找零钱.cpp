@@ -14,7 +14,7 @@ int main() {
     cout << t2 / 29 / 17 << '.' << abs(t2) / 29 % 17 << '.' << abs(t2) % 29;
     return 0;
 }
-// 从最小单位开始进行指定运算，向上级单位产生进位或借位，得出最终结果。
+#if 0  // 从最小单位开始进行指定运算，向上级单位产生进位或借位，得出最终结果。（第二种解法，保留原文，不参与编译）
 #include <bits/stdc++.h>
 using namespace std;
 using gg = long long;
@@ -45,3 +45,4 @@ int main() {
     cout << t2.g - t1.g << '.' << t2.s - t1.s << '.' << t2.k - t1.k;
     return 0;
 }
+#endif

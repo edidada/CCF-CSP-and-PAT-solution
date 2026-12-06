@@ -32,7 +32,7 @@ int main() {
     }
     return 0;
 }
-// two pointers
+#if 0  // two pointers（第二种解法，保留原文，不参与编译）
 #include <bits/stdc++.h>
 using namespace std;
 using gg = long long;
@@ -65,3 +65,4 @@ int main() {
     }
     return 0;
 }
+#endif

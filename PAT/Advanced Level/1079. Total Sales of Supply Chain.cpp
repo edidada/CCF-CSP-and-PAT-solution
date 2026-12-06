@@ -35,7 +35,7 @@ int main() {
                           0.0);
     return 0;
 }
-//广度优先遍历
+#if 0  //广度优先遍历（第二种解法，保留原文，不参与编译）
 #include <bits/stdc++.h>
 using namespace std;
 using gg = long long;
@@ -78,3 +78,4 @@ int main() {
                           0.0);
     return 0;
 }
+#endif

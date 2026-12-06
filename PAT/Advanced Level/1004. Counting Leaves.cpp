@@ -34,7 +34,7 @@ int main() {
     }
     return 0;
 }
-//使用BFS
+#if 0  //使用BFS（第二种解法，保留原文，不参与编译）
 #include <bits/stdc++.h>
 using namespace std;
 using gg = long long;
@@ -75,3 +75,4 @@ int main() {
     levelOrder(1);
     return 0;
 }
+#endif

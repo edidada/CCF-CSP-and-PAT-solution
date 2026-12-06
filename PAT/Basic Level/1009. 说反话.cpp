@@ -16,7 +16,7 @@ int main() {
     }
     return 0;
 }
-//第二种方法：使用vector+反向迭代器
+#if 0  //第二种方法：使用vector+反向迭代器（保留原文，不参与编译）
 #include <bits/stdc++.h>
 using namespace std;
 int main() {
@@ -32,3 +32,4 @@ int main() {
     }
     return 0;
 }
+#endif
